@@ -46,9 +46,10 @@
         <span class="text-xl font-bold tracking-wide text-white">LuMi<span class="text-discord">Bot</span></span>
       </div>
       <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-        <a href="#features" class="hover:text-discord transition-colors">Features</a>
-        <a href="#commands" class="hover:text-discord transition-colors">Commands</a>
-        <a href="#docs" class="hover:text-discord transition-colors">Setup Guide</a>
+        <a href="features.html" class="hover:text-discord transition-colors">Features</a>
+        <a href="index.html#commands" class="hover:text-discord transition-colors">Commands</a>
+        <a href="instructions.html" class="hover:text-discord transition-colors">Instructions</a>
+        <a href="instructions-discord-bot-token.html" class="hover:text-discord transition-colors">Bot Token Guide</a>
         <a href="#support" class="hover:text-discord transition-colors">Support</a>
       </div>
       <a href="#" class="bg-discord hover:bg-discord/90 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-md shadow-discord/20 flex items-center space-x-2">
@@ -64,11 +65,11 @@
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
       <span>Public Beta — Active Development</span>
     </div>
-    
+
     <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
       Smarter Automation for Your Growing <span class="text-transparent bg-clip-text bg-gradient-to-r from-discord via-indigo-400 to-accentCyan">Discord Community</span>
     </h1>
-    
+
     <p class="text-slate-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
       LuMiBot gives you full control with essential moderation tools, support ticketing, and custom commands. Lightweight, modular, and built to scale with your server.
     </p>
@@ -217,17 +218,40 @@
     </div>
   </section>
 
-  <!-- Quick Start Section -->
+  <!-- Quick Start / Guides Section -->
   <section id="docs" class="py-16 px-6 max-w-5xl mx-auto border-t border-slate-800/60">
-    <div class="glass-card p-8 md:p-12 rounded-2xl text-center">
-      <h2 class="text-2xl font-bold text-white mb-4">Ready to set up LuMiBot?</h2>
-      <p class="text-slate-400 text-sm max-w-xl mx-auto mb-8">
-        Add LuMiBot to your server in seconds, configure your preferred modules using <code class="bg-slate-800 text-discord px-1.5 py-0.5 rounded">/config</code>, and you're good to go.
-      </p>
-      <a href="#" class="inline-flex items-center space-x-2 bg-discord hover:bg-discord/90 text-white font-semibold px-6 py-3 rounded-xl transition-all shadow-lg shadow-discord/30">
-        <i class="fa-brands fa-discord"></i>
-        <span>Add LuMiBot to Your Server</span>
-      </a>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-discord/10 text-discord flex items-center justify-center text-2xl mb-6">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Feature Instructions</h3>
+          <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+            Read complete setup instructions, feature overviews, and configuration guides for all LuMiBot cogs and capabilities.
+          </p>
+        </div>
+        <a href="instructions.html" class="inline-flex items-center space-x-2 text-discord hover:underline font-semibold text-sm">
+          <span>View Instructions</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+      <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-accentCyan/15 text-accentCyan flex items-center justify-center text-2xl mb-6">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Bot Token & Setup Guide</h3>
+          <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+            Learn how to create your Discord application, enable required privileged intents, and obtain your bot token safely.
+          </p>
+        </div>
+        <a href="instructions-discord-bot-token.html" class="inline-flex items-center space-x-2 text-accentCyan hover:underline font-semibold text-sm">
+          <span>Read Token Guide</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
     </div>
   </section>
 
