@@ -62,125 +62,213 @@
   </nav>
 
   <main class='max-w-5xl mx-auto px-6 py-12 flex-grow w-full'>
-    <div class='glass-card p-8 md:p-12 rounded-2xl shadow-xl'>
-      <div class='flex items-center space-x-2 text-xs text-slate-400 mb-4'>
-        <a href='index.html' class='hover:text-discord transition-colors'>Home</a>
-        <i class='fa-solid fa-chevron-right text-[10px]'></i>
-        <a href='index.html#features' class='hover:text-discord transition-colors'>Features</a>
-        <i class='fa-solid fa-chevron-right text-[10px]'></i>
-        <span class='text-slate-200'>Umineko Truths</span>
+    <div class='glass-card p-8 md:p-12 rounded-2xl shadow-xl space-y-12'>
+      
+      <!-- Breadcrumb & Header -->
+      <div>
+        <div class='flex items-center space-x-2 text-xs text-slate-400 mb-4'>
+          <a href='index.html' class='hover:text-discord transition-colors'>Home</a>
+          <i class='fa-solid fa-chevron-right text-[10px]'></i>
+          <a href='index.html#features' class='hover:text-discord transition-colors'>Features</a>
+          <i class='fa-solid fa-chevron-right text-[10px]'></i>
+          <span class='text-slate-200'>Umineko Truths</span>
+        </div>
+
+        <div class='flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-800'>
+          <div>
+            <div class='inline-flex items-center space-x-2 bg-discord/15 border border-discord/30 rounded-full px-3 py-1 text-xs text-discord font-medium mb-3'>
+              <i class='fa-solid fa-wand-magic-sparkles'></i>
+              <span>Interactive Feature Guide</span>
+            </div>
+            <h1 class='text-3xl md:text-4xl font-extrabold text-white tracking-tight'>Umineko Truths</h1>
+          </div>
+          <div class='flex items-center space-x-3'>
+            <span class='w-3 h-3 rounded-full bg-truthRed animate-pulse' title='Red Truth'></span>
+            <span class='w-3 h-3 rounded-full bg-truthBlue animate-pulse' title='Blue Truth'></span>
+            <span class='w-3 h-3 rounded-full bg-truthGold animate-pulse' title='Gold Truth'></span>
+          </div>
+        </div>
       </div>
 
-      <div class='flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 pb-8 border-b border-slate-800'>
+      <!-- Feature Information -->
+      <div class='space-y-8'>
         <div>
-          <div class='inline-flex items-center space-x-2 bg-discord/15 border border-discord/30 rounded-full px-3 py-1 text-xs text-discord font-medium mb-3'>
-            <i class='fa-solid fa-wand-magic-sparkles'></i>
-            <span>Interactive Feature Guide</span>
-          </div>
-          <h1 class='text-3xl md:text-4xl font-extrabold text-white tracking-tight'>Umineko Truths</h1>
+          <h2 class='text-xl font-bold text-white mb-3 flex items-center space-x-2'>
+            <i class='fa-solid fa-circle-info text-discord'></i>
+            <span>Overview</span>
+          </h2>
+          <p class='text-slate-300 leading-relaxed text-sm md:text-base'>
+            Bring the mystery and dramatic flair of <em>Umineko: When They Cry</em> straight into your chat! Use inline tags to convert your messages into clean, minimal, transparent text images rendered in iconic Truth colors.
+          </p>
         </div>
-        <div class='flex items-center space-x-3'>
-          <span class='w-3 h-3 rounded-full bg-truthRed animate-pulse' title='Red Truth'></span>
-          <span class='w-3 h-3 rounded-full bg-truthBlue animate-pulse' title='Blue Truth'></span>
-          <span class='w-3 h-3 rounded-full bg-truthGold animate-pulse' title='Gold Truth'></span>
-        </div>
-      </div>
 
-      <div class='grid lg:grid-cols-3 gap-8 items-start'>
-        <div class='lg:col-span-2 space-y-8'>
-          <div>
-            <h2 class='text-xl font-bold text-white mb-3 flex items-center space-x-2'>
-              <i class='fa-solid fa-circle-info text-discord'></i>
-              <span>Overview</span>
-            </h2>
-            <p class='text-slate-300 leading-relaxed text-sm md:text-base'>
-              Bring the mystery and dramatic flair of <em>Umineko: When They Cry</em> into your Discord server! Activate truth modes to have your messages automatically styled in colored code blocks or gorgeous dialogue cards.
-            </p>
-          </div>
-
-          <div>
-            <h2 class='text-xl font-bold text-white mb-4 flex items-center space-x-2'>
-              <i class='fa-solid fa-terminal text-discord'></i>
-              <span>Available Commands</span>
-            </h2>
-            <div class='space-y-3'>
-              <div class='bg-slate-900/60 border border-slate-800 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
-                <div class='flex items-center space-x-3'>
-                  <code class='bg-slate-800 text-amber-400 px-2.5 py-1 rounded font-mono text-sm font-semibold'>/color [mode]</code>
-                  <span class='text-slate-300 text-sm'>Activate a colored mode (Red, Blue, or Gold).</span>
-                </div>
-                <span class='text-xs text-slate-400 bg-slate-800/80 px-2 py-1 rounded self-start sm:self-auto'>Everyone</span>
+        <div>
+          <h2 class='text-xl font-bold text-white mb-4 flex items-center space-x-2'>
+            <i class='fa-solid fa-terminal text-discord'></i>
+            <span>Inline Tag Syntax</span>
+          </h2>
+          <div class='space-y-3'>
+            <div class='bg-slate-900/60 border border-slate-800 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
+              <div class='flex items-center space-x-3'>
+                <code class='bg-slate-800 text-truthRed px-2.5 py-1 rounded font-mono text-sm font-semibold'>!r text r!</code>
+                <span class='text-slate-300 text-sm'>Renders enclosed text in <strong>Red Truth</strong>.</span>
               </div>
+              <span class='text-xs text-slate-400 bg-slate-800/80 px-2 py-1 rounded self-start sm:self-auto'>Inline Tag</span>
+            </div>
 
-              <div class='bg-slate-900/60 border border-slate-800 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
-                <div class='flex items-center space-x-3'>
-                  <code class='bg-slate-800 text-amber-400 px-2.5 py-1 rounded font-mono text-sm font-semibold'>/uoff</code>
-                  <span class='text-slate-300 text-sm'>Deactivate your current truth mode and return to normal chat.</span>
-                </div>
-                <span class='text-xs text-slate-400 bg-slate-800/80 px-2 py-1 rounded self-start sm:self-auto'>Everyone</span>
+            <div class='bg-slate-900/60 border border-slate-800 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
+              <div class='flex items-center space-x-3'>
+                <code class='bg-slate-800 text-truthBlue px-2.5 py-1 rounded font-mono text-sm font-semibold'>!b text b!</code>
+                <span class='text-slate-300 text-sm'>Renders enclosed text in <strong>Blue Truth</strong>.</span>
               </div>
+              <span class='text-xs text-slate-400 bg-slate-800/80 px-2 py-1 rounded self-start sm:self-auto'>Inline Tag</span>
+            </div>
+
+            <div class='bg-slate-900/60 border border-slate-800 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
+              <div class='flex items-center space-x-3'>
+                <code class='bg-slate-800 text-truthGold px-2.5 py-1 rounded font-mono text-sm font-semibold'>!g text g!</code>
+                <span class='text-slate-300 text-sm'>Renders enclosed text in <strong>Gold Truth</strong>.</span>
+              </div>
+              <span class='text-xs text-slate-400 bg-slate-800/80 px-2 py-1 rounded self-start sm:self-auto'>Inline Tag</span>
             </div>
           </div>
-
-          <div>
-            <h2 class='text-xl font-bold text-white mb-3 flex items-center space-x-2'>
-              <i class='fa-solid fa-gears text-discord'></i>
-              <span>How it Works</span>
-            </h2>
-            <p class='text-slate-300 leading-relaxed text-sm md:text-base'>
-              Once you select a mode with <code class='text-accentCyan font-mono bg-slate-800 px-1.5 py-0.5 rounded'>/color</code>, every message you send in that channel will be intercepted by LuMiBot and reposted as a formatted code block or dialogue card in your chosen truth color.
-            </p>
-          </div>
         </div>
 
-        <div class='space-y-6'>
-          <div class='bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden'>
-            <div class='absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full blur-2xl pointer-events-none'></div>
-            
-            <div class='flex items-center space-x-3 mb-4'>
-              <div class='w-10 h-10 rounded-xl bg-red-600/20 text-red-500 flex items-center justify-center text-xl'>
-                <i class='fa-brands fa-youtube'></i>
+        <!-- Output Examples Section -->
+        <div>
+          <h2 class='text-xl font-bold text-white mb-4 flex items-center space-x-2'>
+            <i class='fa-solid fa-code-compare text-discord'></i>
+            <span>Output Examples</span>
+          </h2>
+          
+          <div class='space-y-4'>
+            <!-- Example 1 -->
+            <div class='bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-3'>
+              <div class='flex items-center justify-between text-xs text-slate-400 border-b border-slate-800/80 pb-2'>
+                <span class='font-semibold text-slate-300'>Example 1: Single Truth Emphasis</span>
+                <span class='bg-discord/20 text-discord px-2 py-0.5 rounded'>Red Truth Tag</span>
               </div>
               <div>
-                <h3 class='text-base font-bold text-white'>Video Demonstration</h3>
-                <p class='text-xs text-slate-400'>See Umineko Truths in action</p>
+                <p class='text-xs text-slate-400 mb-1 font-sans'>What you type:</p>
+                <code class='block bg-slate-950 p-3 rounded-lg text-xs md:text-sm font-mono text-slate-200 border border-slate-800/60 break-words'>
+                  There are !r no more than 18 people r! on this island!
+                </code>
+              </div>
+              <div>
+                <p class='text-xs text-slate-400 mb-1 font-sans'>Image output render:</p>
+                <div class='bg-slate-950/90 border border-slate-800/80 p-3 rounded-lg font-mono text-xs md:text-sm leading-relaxed'>
+                  <span class='text-white'>There are </span>
+                  <span class='text-truthRed font-semibold'>no more than 18 people</span>
+                  <span class='text-white'> on this island!</span>
+                </div>
               </div>
             </div>
 
-            <div class='relative w-full aspect-video rounded-xl overflow-hidden mb-6 shadow-lg border border-slate-800'>
-              <iframe 
-                class='w-full h-full'
-                src='https://www.youtube.com/embed/q8cHuBn8DhQ' 
-                title='Umineko Truths Video Demonstration' 
-                frameborder='0' 
-                allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen' 
-                referrerpolicy='strict-origin-when-cross-origin' 
-                allowfullscreen="allowfullscreen">
-              </iframe>
+            <!-- Example 2 -->
+            <div class='bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-3'>
+              <div class='flex items-center justify-between text-xs text-slate-400 border-b border-slate-800/80 pb-2'>
+                <span class='font-semibold text-slate-300'>Example 2: Unclosed Tag (Full Line Color)</span>
+                <span class='bg-discord/20 text-discord px-2 py-0.5 rounded'>Open-Ended Tag</span>
+              </div>
+              <div>
+                <p class='text-xs text-slate-400 mb-1 font-sans'>What you type:</p>
+                <code class='block bg-slate-950 p-3 rounded-lg text-xs md:text-sm font-mono text-slate-200 border border-slate-800/60 break-words'>
+                  !b Repeat it: The culprit was inside the master bedroom!
+                </code>
+              </div>
+              <div>
+                <p class='text-xs text-slate-400 mb-1 font-sans'>Image output render:</p>
+                <div class='bg-slate-950/90 border border-slate-800/80 p-3 rounded-lg font-mono text-xs md:text-sm leading-relaxed'>
+                  <span class='text-truthBlue font-semibold'>Repeat it: The culprit was inside the master bedroom!</span>
+                </div>
+              </div>
             </div>
 
-            <p class='text-slate-300 text-sm mb-6 leading-relaxed'>
-              Watch our video showcase directly here or on YouTube to see the truth colors, card styles, and bot capabilities in a live server environment!
-            </p>
-
-            <a href='https://youtu.be/q8cHuBn8DhQ' target='_blank' rel='noopener noreferrer' class='w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-4 rounded-xl transition-all shadow-lg shadow-red-600/30 flex items-center justify-center space-x-2 text-sm group'>
-              <i class='fa-solid fa-play group-hover:scale-110 transition-transform'></i>
-              <span>Watch on YouTube</span>
-              <i class='fa-solid fa-arrow-up-right-from-square text-xs opacity-75'></i>
-            </a>
-          </div>
-
-          <div class='bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6'>
-            <h4 class='text-sm font-bold text-white mb-2 flex items-center space-x-2'>
-              <i class='fa-solid fa-lightbulb text-amber-400'></i>
-              <span>Pro Tip</span>
-            </h4>
-            <p class='text-slate-400 text-xs leading-relaxed'>
-              Combine Umineko Truths with custom role colors and server soundboards for the ultimate whodunit debate experience!
-            </p>
+            <!-- Example 3 -->
+            <div class='bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-3'>
+              <div class='flex items-center justify-between text-xs text-slate-400 border-b border-slate-800/80 pb-2'>
+                <span class='font-semibold text-slate-300'>Example 3: Multi-Color Statements</span>
+                <span class='bg-discord/20 text-discord px-2 py-0.5 rounded'>Combined Inline Tags</span>
+              </div>
+              <div>
+                <p class='text-xs text-slate-400 mb-1 font-sans'>What you type:</p>
+                <code class='block bg-slate-950 p-3 rounded-lg text-xs md:text-sm font-mono text-slate-200 border border-slate-800/60 break-words'>
+                  I claim !r the door was locked r! while you say !b a spare key was used b!, but !g the room was empty all along g!.
+                </code>
+              </div>
+              <div>
+                <p class='text-xs text-slate-400 mb-1 font-sans'>Image output render:</p>
+                <div class='bg-slate-950/90 border border-slate-800/80 p-3 rounded-lg font-mono text-xs md:text-sm leading-relaxed'>
+                  <span class='text-white'>I claim </span>
+                  <span class='text-truthRed font-semibold'>the door was locked</span>
+                  <span class='text-white'> while you say </span>
+                  <span class='text-truthBlue font-semibold'>a spare key was used</span>
+                  <span class='text-white'>, but </span>
+                  <span class='text-truthGold font-semibold'>the room was empty all along</span>
+                  <span class='text-white'>.</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
+        <div>
+          <h2 class='text-xl font-bold text-white mb-3 flex items-center space-x-2'>
+            <i class='fa-solid fa-gears text-discord'></i>
+            <span>How it Works</span>
+          </h2>
+          <p class='text-slate-300 leading-relaxed text-sm md:text-base'>
+            When you type a message containing any inline tags, LuMiBot automatically intercepts the text, strips out the tags, renders a transparent PNG image with your styled colored text, and reposts it seamlessly under your display name and avatar using a webhook.
+          </p>
+        </div>
+
+        <div class='bg-slate-900/50 border border-slate-800/80 rounded-xl p-4 flex items-start space-x-3'>
+          <i class='fa-solid fa-lightbulb text-amber-400 text-lg mt-0.5'></i>
+          <p class='text-slate-300 text-sm leading-relaxed'>
+            <strong class='text-white'>Pro Tip:</strong> You can combine tags or leave them unclosed! Unclosed tags like <code class='text-truthRed font-mono bg-slate-800 px-1 py-0.5 rounded'>!r</code> will format all subsequent text in that color up to the end of the message.
+          </p>
+        </div>
       </div>
+
+      <!-- Video Showcase Section -->
+      <div class='bg-slate-900/80 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl relative overflow-hidden'>
+        <div class='absolute top-0 right-0 w-48 h-48 bg-red-500/10 rounded-full blur-3xl pointer-events-none'></div>
+        
+        <div class='flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6'>
+          <div class='flex items-center space-x-3'>
+            <div class='w-10 h-10 rounded-xl bg-red-600/20 text-red-500 flex items-center justify-center text-xl'>
+              <i class='fa-brands fa-youtube'></i>
+            </div>
+            <div>
+              <h3 class='text-lg font-bold text-white'>Video Demonstration</h3>
+              <p class='text-xs text-slate-400'>See Umineko Truths in action</p>
+            </div>
+          </div>
+
+          <a href='https://youtu.be/q8cHuBn8DhQ' target='_blank' rel='noopener noreferrer' class='inline-flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-xl transition-all text-xs shadow-md shadow-red-600/20 self-start sm:self-auto'>
+            <i class='fa-solid fa-play'></i>
+            <span>Watch on YouTube</span>
+            <i class='fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75'></i>
+          </a>
+        </div>
+
+        <div class='relative w-full aspect-video rounded-xl overflow-hidden shadow-2xl border border-slate-800 max-w-4xl mx-auto'>
+          <iframe 
+            class='w-full h-full'
+            src='https://www.youtube.com/embed/q8cHuBn8DhQ' 
+            title='Umineko Truths Video Demonstration' 
+            frameborder='0' 
+            allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen' 
+            referrerpolicy='strict-origin-when-cross-origin' 
+            allowfullscreen="allowfullscreen">
+          </iframe>
+        </div>
+
+        <p class='text-slate-400 text-xs sm:text-sm text-center mt-4 max-w-2xl mx-auto'>
+          Watch how transparent truth images render inside a live Discord server environment.
+        </p>
+      </div>
+
     </div>
   </main>
 
