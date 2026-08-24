@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features - LuMiBot</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            discord: '#5865F2',
+            darkBg: '#0F172A',
+            cardBg: 'rgba(30, 41, 59, 0.7)',
+            accentCyan: '#06B6D4',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-card:hover {
+      border-color: rgba(88, 101, 242, 0.5);
+      box-shadow: 0 0 25px rgba(88, 101, 242, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-darkBg text-slate-100 font-sans antialiased selection:bg-discord selection:text-white min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 glass-card border-b border-slate-800 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <a href="index.html" class="w-10 h-10 rounded-full bg-discord flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-discord/30">
+          <i class="fa-solid fa-robot"></i>
+        </a>
+        <span class="text-xl font-bold tracking-wide text-white">LuMi<span class="text-discord">Bot</span></span>
+      </div>
+      <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+        <a href="features.html" class="text-discord hover:text-discord transition-colors">Features</a>
+        <a href="index.html#commands" class="hover:text-discord transition-colors">Commands</a>
+        <a href="instructions.html" class="hover:text-discord transition-colors">Instructions</a>
+        <a href="instructions-discord-bot-token.html" class="hover:text-discord transition-colors">Bot Token Guide</a>
+      </div>
+      <a href="#" class="bg-discord hover:bg-discord/90 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-md shadow-discord/20 flex items-center space-x-2">
+        <i class="fa-brands fa-discord"></i>
+        <span>Add to Discord</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="py-16 px-6 max-w-5xl mx-auto flex-grow">
+    <h1 class="text-4xl font-extrabold text-white mb-8 text-center">LuMiBot Features</h1>
+    
+    <div class="space-y-6">
+      <div class="glass-card p-6 rounded-xl">
+        <h2 class="text-2xl font-bold text-white mb-4">Core Moderation</h2>
+        <p class="text-slate-400">Essential tools to keep your community safe and organized, including kick, ban, and mute capabilities.</p>
+      </div>
+
+      <div class="glass-card p-6 rounded-xl">
+        <h2 class="text-2xl font-bold text-white mb-4">Support Ticketing</h2>
+        <p class="text-slate-400">Streamline support requests with a robust ticketing system for your members.</p>
+      </div>
+
+      <div class="glass-card p-6 rounded-xl">
+        <h2 class="text-2xl font-bold text-white mb-4">Custom Commands</h2>
+        <p class="text-slate-400">Expand your bot's functionality with ease using custom commands tailored for your server.</p>
+      </div>
+      
+      <div class="glass-card p-6 rounded-xl border-accentCyan/30">
+        <h2 class="text-2xl font-bold text-white mb-4 text-accentCyan">Umineko Truths</h2>
+        <p class="text-slate-400 mb-4">Explore our special integrated feature inspired by the legendary visual novel, Umineko: When They Cry.</p>
+        <a href="umineko_truths.html" class="inline-flex items-center space-x-2 text-accentCyan hover:underline font-semibold text-sm">
+          <span>Read more about Umineko Truths</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-800/80 bg-slate-900/50 py-8 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 gap-4">
+      <div class="flex items-center space-x-2">
+        <i class="fa-solid fa-robot text-discord"></i>
+        <span class="text-slate-400 font-semibold">LuMiBot</span>
+        <span>© 2026. All rights reserved.</span>
+      </div>
+      <div class="flex space-x-6">
+        <a href="#" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-slate-300 transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
