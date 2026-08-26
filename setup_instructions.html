@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>temp - Bot Setup Instructions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            discord: '#5865F2',
+            darkBg: '#0F172A',
+            cardBg: 'rgba(30, 41, 59, 0.7)',
+            accentCyan: '#06B6D4',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-card-hover { transition: all 0.3s ease; }
+    .glass-card-hover:hover {
+      border-color: rgba(88, 101, 242, 0.4);
+      transform: translateY(-2px);
+    }
+    .step-number { background: linear-gradient(135deg, #5865F2, #06B6D4); }
+  </style>
+</head>
+<body class="bg-darkBg text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 glass-card border-b border-slate-800 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3 w-[160px]">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-full bg-discord flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-discord/30">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <span class="text-xl font-bold tracking-wide text-white">LuMi<span class="text-discord">Bot</span></span>
+        </a>
+      </div>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex flex-1 justify-center items-center space-x-8 text-sm font-medium text-slate-300">
+        <a href="features.html" class="hover:text-discord transition-colors">Features</a>
+        <a href="commands.html" class="hover:text-discord transition-colors">Commands</a>
+        <a href="instructions.html" class="hover:text-discord transition-colors">Instructions</a>
+        <a href="instructions-discord-bot-token.html" class="hover:text-discord transition-colors">Bot Token Guide</a>
+        <a href="index.html#support" class="hover:text-discord transition-colors">Support</a>
+      </div>
+
+      <!-- Spacer element to balance the logo on the left and keep menu centered -->
+      <div class="hidden md:block w-[160px]"></div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden text-slate-300 hover:text-white focus:outline-none p-2 rounded-lg bg-slate-800/50 border border-slate-700/50">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pt-4 border-t border-slate-800 flex flex-col space-y-4 text-sm font-medium text-slate-300">
+      <a href="features.html" class="hover:text-discord transition-colors">Features</a>
+      <a href="commands.html" class="hover:text-discord transition-colors">Commands</a>
+      <a href="instructions.html" class="hover:text-discord transition-colors">Instructions</a>
+      <a href="instructions-discord-bot-token.html" class="hover:text-discord transition-colors">Bot Token Guide</a>
+      <a href="index.html#support" class="hover:text-discord transition-colors">Support</a>
+    </div>
+  </nav>
+
+  <header class="max-w-5xl mx-auto px-6 pt-12 pb-6 text-center">
+    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-discord/10 border border-discord/30 text-discord text-xs font-semibold mb-4">
+      <i class="fa-solid fa-gear"></i>
+      <span>Setup Instructions</span>
+    </div>
+    <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
+      Getting <span class="text-discord">temp</span> Up and Running
+    </h1>
+    <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto">
+      Just a couple of quick steps and your bot will be ready to use.
+    </p>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 py-8 flex-grow w-full space-y-8">
+
+<section class="glass-card p-6 md:p-8 rounded-2xl glass-card-hover">
+  <div class="flex items-start space-x-4">
+    <div class="step-number w-10 h-10 rounded-xl text-white font-bold text-lg flex items-center justify-center shrink-0 shadow-lg shadow-discord/20">
+      1
+    </div>
+    <div class="space-y-3 w-full">
+      <h2 class="text-xl font-bold text-white">Enable Privileged Intents</h2>
+      <p class="text-slate-300 text-sm leading-relaxed">Your bot needs a couple of switches turned on inside the Discord Developer Portal before it will work correctly. This only takes a minute.</p>
+      <ol class="list-decimal pl-5 text-slate-400 text-sm space-y-1.5">
+        <li>Go to the <a href="https://discord.com/developers/applications" target="_blank" rel="noopener noreferrer" class="text-discord hover:underline font-medium">Discord Developer Portal</a> and open your bot's application.</li><li>Click "Bot" in the left sidebar.</li><li>Scroll down to "Privileged Gateway Intents."</li><li>Turn ON the switch(es) listed below.</li><li>Click "Save Changes" at the bottom of the page.</li>
+      </ol>
+      <ul class="list-disc pl-5 text-slate-200 text-sm font-semibold space-y-1">
+        <li>Server Members Intent</li><li>Message Content Intent</li>
+      </ul>
+      <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-xs text-amber-300 flex items-start space-x-3 mt-1">
+        <i class="fa-solid fa-triangle-exclamation text-amber-400 text-base mt-0.5 shrink-0"></i>
+        <span>If any of these are left off, some of your bot's features will not work correctly.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="glass-card p-6 md:p-8 rounded-2xl glass-card-hover">
+  <div class="flex items-start space-x-4">
+    <div class="step-number w-10 h-10 rounded-xl text-white font-bold text-lg flex items-center justify-center shrink-0 shadow-lg shadow-discord/20">
+      2
+    </div>
+    <div class="space-y-3 w-full">
+      <h2 class="text-xl font-bold text-white">Add Your Bot to Your Server</h2>
+      <p class="text-slate-300 text-sm leading-relaxed">Click the button below to invite your bot - it already has everything it needs configured, so there's nothing else to set up here.</p>
+      <a href="https://discord.com/api/oauth2/authorize?client_id=1538327051700932688&permissions=805432320&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-3 bg-discord hover:bg-discord/90 text-white px-6 py-3 rounded-xl text-sm font-semibold transition-all shadow-lg shadow-discord/25">
+        <i class="fa-brands fa-discord text-lg"></i>
+        <span>Add Bot to Server</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="glass-card p-6 md:p-8 rounded-2xl glass-card-hover">
+  <div class="flex items-start space-x-4">
+    <div class="step-number w-10 h-10 rounded-xl text-white font-bold text-lg flex items-center justify-center shrink-0 shadow-lg shadow-discord/20">
+      3
+    </div>
+    <div class="space-y-3 w-full">
+      <h2 class="text-xl font-bold text-white">Bot Permissions (For Your Reference)</h2>
+      <p class="text-slate-300 text-sm leading-relaxed">You don't need to do anything here - these permissions are already built into the invite link above. This list is just so you know what your bot is able to do on your server.</p>
+      <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-xs text-emerald-300 flex items-start space-x-3 mt-1">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-base mt-0.5 shrink-0"></i>
+        <span>Already handled for you - nothing to configure.</span>
+      </div>
+      <ul class="list-disc pl-5 text-slate-400 text-sm space-y-1.5">
+        <li>Attach Files</li><li>Embed Links</li><li>Manage Messages</li><li>Manage Roles</li><li>Manage Webhooks</li><li>Read Message History</li><li>Send Messages</li><li>View Channels</li>
+      </ul>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="mt-auto border-t border-slate-800/80 bg-slate-900/50 py-8 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 gap-4">
+      <div class="flex items-center space-x-2">
+        <i class="fa-solid fa-robot text-discord"></i>
+        <span class="text-slate-400 font-semibold">LuMiBot</span>
+        <span>&copy; 2026. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu Toggle Script -->
+  <script>
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>
