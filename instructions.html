@@ -1,339 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Discord Bot Feature Guide</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 20px;
-            background-color: #1e1e2e;
-            color: #cdd6f4;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuMiBot - Feature Instructions</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Marked.js for Markdown parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            discord: '#5865F2',
+            darkBg: '#0F172A',
+            cardBg: 'rgba(30, 41, 59, 0.7)',
+            accentCyan: '#06B6D4',
+          }
         }
-        h1, h2, h3 {
-            color: #89b4fa;
-        }
-        .nav-container {
-            margin-bottom: 30px;
-            padding: 15px;
-            background-color: #313244;
-            border-radius: 8px;
-        }
-        label {
-            font-weight: bold;
-            margin-right: 10px;
-        }
-        select {
-            padding: 8px 12px;
-            border-radius: 5px;
-            border: 1px solid #45475a;
-            background-color: #181825;
-            color: #cdd6f4;
-            font-size: 14px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 15px 0;
-        }
-        th, td {
-            border: 1px solid #45475a;
-            padding: 10px;
-            text-align: left;
-        }
-        th {
-            background-color: #313244;
-        }
-        tr:nth-child(even) {
-            background-color: #181825;
-        }
-        code {
-            background-color: #313244;
-            padding: 2px 5px;
-            border-radius: 4px;
-        }
-        hr {
-            border: 0;
-            height: 1px;
-            background: #45475a;
-            margin: 30px 0;
-        }
-    </style>
+      }
+    }
+  </script>
+
+  <style>
+    .glass-card {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Custom styling for dynamically loaded Markdown elements */
+    #markdown-content h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      letter-spacing: -0.025em;
+    }
+    #markdown-content h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      scroll-margin-top: 6rem; /* Ensures smooth scroll leaves space under fixed nav */
+    }
+    #markdown-content h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    #markdown-content p {
+      color: #cbd5e1;
+      line-height: 1.625;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    #markdown-content ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+    #markdown-content li {
+      margin-bottom: 0.375rem;
+    }
+    #markdown-content hr {
+      border: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 2rem 0;
+    }
+    #markdown-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem 0;
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    #markdown-content th {
+      background: rgba(88, 101, 242, 0.15);
+      color: #5865F2;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    #markdown-content td {
+      padding: 0.75rem 1rem;
+      color: #e2e8f0;
+      font-size: 0.875rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    #markdown-content tr:last-child td {
+      border-bottom: none;
+    }
+    #markdown-content code {
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.375rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+    }
+    #markdown-content pre {
+      background: #020617;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem 0;
+    }
+    #markdown-content pre code {
+      background: transparent;
+      padding: 0;
+      color: #f1f5f9;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-darkBg text-slate-100 font-sans antialiased min-h-screen flex flex-col">
 
-    <h1>Discord Bot Feature Guide</h1>
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 glass-card border-b border-slate-800 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-full bg-discord flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-discord/30">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <span class="text-xl font-bold tracking-wide text-white">LuMi<span class="text-discord">Bot</span></span>
+        </a>
+      </div>
 
-    <!-- Jump-to Feature Navigation Dropdown -->
-    <div class="nav-container">
-        <label for="feature-select">Jump to Feature:</label>
-        <select id="feature-select" onchange="navigateToFeature(this.value)">
-            <option value="" selected disabled>Choose a feature...</option>
-            <option value="auto-mod">1. Auto-Moderation System</option>
-            <option value="auto-role">2. Auto-Role & Server Verification</option>
-            <option value="economy">3. Mini-Games & Server Economy</option>
-            <option value="umineko-ansi">4. Umineko Truths (ANSI)</option>
-            <option value="umineko-pillow">5. Umineko Truths (Pillow)</option>
-            <option value="umineko-pillow-color">6. Umineko Truths (Pillow Color)</option>
-        </select>
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+        <a href="index.html" class="hover:text-discord transition-colors">Home</a>
+        <a href="features.html" class="hover:text-discord transition-colors">Features</a>
+        <a href="instructions.html" class="text-discord font-semibold">Instructions</a>
+        <a href="instructions-discord-bot-token.html" class="hover:text-discord transition-colors">Bot Token Guide</a>
+        <a href="index.html#commands" class="hover:text-discord transition-colors">Commands</a>
+        <a href="index.html#support" class="hover:text-discord transition-colors">Support</a>
+      </div>
+
+      <div class="hidden md:flex items-center">
+        <a href="#" class="bg-discord hover:bg-discord/90 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-md shadow-discord/20 flex items-center space-x-2">
+          <i class="fa-brands fa-discord"></i>
+          <span>Add to Discord</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden text-slate-300 hover:text-white focus:outline-none p-2 rounded-lg bg-slate-800/50 border border-slate-700/50">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
     </div>
 
-    <!-- 1. Auto-Moderation System -->
-    <section id="auto-mod">
-        <h2>1. Auto-Moderation System</h2>
-        <p><strong>Who can manage this:</strong> Server Administrators & Moderators (<code>Manage Messages</code> permission required)</p>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pt-4 border-t border-slate-800 flex flex-col space-y-4 text-sm font-medium text-slate-300">
+      <a href="index.html" class="hover:text-discord transition-colors">Home</a>
+      <a href="features.html" class="hover:text-discord transition-colors">Features</a>
+      <a href="instructions.html" class="text-discord font-semibold">Instructions</a>
+      <a href="instructions-discord-bot-token.html" class="hover:text-discord transition-colors">Bot Token Guide</a>
+      <a href="index.html#commands" class="hover:text-discord transition-colors">Commands</a>
+      <a href="index.html#support" class="hover:text-discord transition-colors">Support</a>
+      <a href="#" class="bg-discord hover:bg-discord/90 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-md shadow-discord/20 flex items-center justify-center space-x-2 w-full">
+        <i class="fa-brands fa-discord"></i>
+        <span>Add to Discord</span>
+      </a>
+    </div>
+  </nav>
 
-        <h3>How It Protects Your Server</h3>
-        <p>The bot keeps your server safe by automatically scanning text messages 24/7. If a non-admin posts something that violates community rules, the bot instantly deletes the message and posts a quick warning that disappears after 5 seconds.</p>
-        <ul>
-            <li><strong>Banned Words Filter:</strong> Automatically blocks messages containing words or phrases on your banned list.</li>
-            <li><strong>Invite Link Blocker:</strong> Stops unauthorized Discord server invite links (<code>discord.gg/...</code>) from being posted.</li>
-            <li><strong>Anti-Spam Protection:</strong> Automatically flags and deletes messages that tag 5 or more members or roles at once.</li>
-            <li><strong>Staff Exemption:</strong> Administrators and moderators are automatically exempt from these restrictions.</li>
-        </ul>
+  <!-- Container for Markdown Content -->
+  <main class="max-w-5xl mx-auto px-6 py-12 flex-grow w-full">
+    
+    <!-- Feature Quick Jump Selector -->
+    <div class="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 glass-card p-4 rounded-xl border border-slate-700/50">
+      <label for="feature-selector" class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+        <i class="fa-solid fa-list-check text-discord"></i>
+        <span>Jump to Feature:</span>
+      </label>
+      <select id="feature-selector" class="w-full sm:w-auto min-w-[240px] bg-slate-900/90 text-slate-200 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-discord transition-colors cursor-pointer">
+        <option value="" disabled selected>Select a section...</option>
+      </select>
+    </div>
 
-        <h3>Admin & Moderator Commands</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Command</th>
-                    <th>What It Does</th>
-                    <th>Example</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><code>/automod_add</code></td>
-                    <td>Adds a new word or phrase to the blocked list.</td>
-                    <td><code>/automod_add word: spamlink</code></td>
-                </tr>
-                <tr>
-                    <td><code>/automod_remove</code></td>
-                    <td>Removes a word or phrase from the blocked list.</td>
-                    <td><code>/automod_remove word: spamlink</code></td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
+    <div class="glass-card p-8 md:p-12 rounded-2xl">
+      <div id="markdown-content">
+        <div class="text-center py-12 text-slate-400">
+          <i class="fa-solid fa-spinner animate-spin text-2xl text-discord mb-3"></i>
+          <p class="text-sm">Loading instructions documentation...</p>
+        </div>
+      </div>
+    </div>
+  </main>
 
-    <hr>
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-800/80 bg-slate-900/50 py-8 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 gap-4">
+      <div class="flex items-center space-x-2">
+        <i class="fa-solid fa-robot text-discord"></i>
+        <span class="text-slate-400 font-semibold">LuMiBot</span>
+        <span>© 2026. All rights reserved.</span>
+      </div>
+      <div class="flex space-x-6">
+        <a href="#" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-slate-300 transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-slate-300 transition-colors">Support Server</a>
+      </div>
+    </div>
+  </footer>
 
-    <!-- 2. Auto-Role & Server Verification -->
-    <section id="auto-role">
-        <h2>2. Auto-Role & Server Verification</h2>
-        <p><strong>Who can manage this:</strong> Server Administrators & Moderators (<code>Manage Roles</code> permission required)</p>
+  <!-- Fetch and Render Markdown -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      fetch('instructions.md')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("HTTP error " + response.status);
+          }
+          return response.text();
+        })
+        .then(markdown => {
+          const contentDiv = document.getElementById('markdown-content');
+          contentDiv.innerHTML = marked.parse(markdown);
 
-        <h3>How It Welcomes New Members</h3>
-        <p>This system manages how new members get their roles and access the server. You can choose one of three setup styles:</p>
-        <ul>
-            <li><strong>Instant Role:</strong> Automatically assigns a default role as soon as someone joins.</li>
-            <li><strong>Button Verification Panel:</strong> Places a friendly button in your welcome or rules channel. Members simply click <strong>Accept Rules & Verify</strong> to get their role.</li>
-            <li><strong>Passcode Gatekeeper:</strong> Hides access until new members type a secret password using the <code>/verify</code> command.</li>
-        </ul>
+          // Populate the Feature Selector dropdown with H2 headings
+          const featureSelector = document.getElementById('feature-selector');
+          const headings = contentDiv.querySelectorAll('h2');
 
-        <h3>Admin & Moderator Commands</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Command</th>
-                    <th>What It Does</th>
-                    <th>Example</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><code>/set_autorole</code></td>
-                    <td>Chooses which role new members receive upon joining or verifying.</td>
-                    <td><code>/set_autorole role: @Member</code></td>
-                </tr>
-                <tr>
-                    <td><code>/setup_gatekeeper_button</code></td>
-                    <td>Posts an interactive verification button panel in the current channel.</td>
-                    <td><code>/setup_gatekeeper_button role: @Verified</code></td>
-                </tr>
-                <tr>
-                    <td><code>/set_gatekeeper_code</code></td>
-                    <td>Sets the secret password members must enter to gain access.</td>
-                    <td><code>/set_gatekeeper_code code: SecretRuleCode2026</code></td>
-                </tr>
-            </tbody>
-        </table>
-
-        <h3>Member Commands</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Command</th>
-                    <th>What It Does</th>
-                    <th>Example</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><code>/verify</code></td>
-                    <td>Enter the server's secret password to unlock channels.</td>
-                    <td><code>/verify code: SecretRuleCode2026</code></td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-
-    <hr>
-
-    <!-- 3. Mini-Games & Server Economy -->
-    <section id="economy">
-        <h2>3. Mini-Games & Server Economy</h2>
-        <p><strong>Who can use this:</strong> Available to everyone in the server!</p>
-
-        <h3>How the Economy Works</h3>
-        <p>Every member receives 100 bonus coins to start! You can claim free daily rewards, check your wallet, or play fun mini-games to build up your coin balance.</p>
-        <ul>
-            <li><strong>Daily Coins:</strong> Collect 100 to 250 free coins every 24 hours.</li>
-            <li><strong>Starting Balance:</strong> Every new user starts with 100 coins automatically.</li>
-        </ul>
-
-        <h3>Commands for Everyone</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Command</th>
-                    <th>What It Does</th>
-                    <th>Example</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><code>/daily</code></td>
-                    <td>Claim your free daily coins (available once every 24 hours).</td>
-                    <td><code>/daily</code></td>
-                </tr>
-                <tr>
-                    <td><code>/balance</code></td>
-                    <td>Check how many coins you currently have in your wallet.</td>
-                    <td><code>/balance</code></td>
-                </tr>
-                <tr>
-                    <td><code>/coinflip</code></td>
-                    <td>Bet coins on a 50/50 coin toss (Heads or Tails). Win to double your bet!</td>
-                    <td><code>/coinflip choice: Heads bet: 50</code></td>
-                </tr>
-                <tr>
-                    <td><code>/blackjack</code></td>
-                    <td>Play a hand of Blackjack against the bot dealer using interactive Hit and Stand buttons!</td>
-                    <td><code>/blackjack bet: 100</code></td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-
-    <hr>
-
-    <!-- 4. Umineko Truths (ANSI) -->
-    <section id="umineko-ansi">
-        <h2>4. Umineko Truths (ANSI)</h2>
-        <p><strong>Who can use this:</strong> Available to everyone in the server!</p>
-
-        <h3>How It Works</h3>
-        <p>Transforms user messages into colored text (Red, Blue, Gold) using ANSI code blocks via webhooks to preserve user identity. Once a color mode is selected, your text messages will automatically be reformatted into code blocks.</p>
-        <ul>
-            <li><strong>Red Truth:</strong> Displays text in red ANSI formatting.</li>
-            <li><strong>Blue Truth:</strong> Displays text in blue ANSI formatting.</li>
-            <li><strong>Gold Truth:</strong> Displays text in gold ANSI formatting.</li>
-        </ul>
-
-        <h3>Member Commands</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Command</th>
-                    <th>What It Does</th>
-                    <th>Example</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><code>/color</code></td>
-                    <td>Activate a colored truth mode (Red, Blue, Gold).</td>
-                    <td><code>/color mode: Red</code></td>
-                </tr>
-                <tr>
-                    <td><code>/uoff</code></td>
-                    <td>Turn off truth mode and return to standard text.</td>
-                    <td><code>/uoff</code></td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-
-    <hr>
-
-    <!-- 5. Umineko Truths (Pillow) -->
-    <section id="umineko-pillow">
-        <h2>5. Umineko Truths (Pillow)</h2>
-        <p><strong>Who can use this:</strong> Available to everyone in the server!</p>
-
-        <h3>How It Works</h3>
-        <p>Transforms user messages into clean, minimal transparent text images using Pillow (PIL) and posts them via webhooks. Supports inline tag syntax directly inside your text messages.</p>
-        <ul>
-            <li><strong>Inline Red Text:</strong> Enclose text inside <code>!r</code> and <code>r!</code> tags.</li>
-            <li><strong>Inline Blue Text:</strong> Enclose text inside <code>!b</code> and <code>b!</code> tags.</li>
-            <li><strong>Inline Gold Text:</strong> Enclose text inside <code>!g</code> and <code>g!</code> tags.</li>
-        </ul>
-
-        <h3>Usage Examples</h3>
-        <ul>
-            <li><code>!r This is the absolute truth! r!</code></li>
-            <li><code>!b Counter-argument goes here. b!</code></li>
-            <li><code>!g Golden truth statement. g!</code></li>
-        </ul>
-    </section>
-
-    <hr>
-
-    <!-- 6. Umineko Truths (Pillow Color) -->
-    <section id="umineko-pillow-color">
-        <h2>6. Umineko Truths (Pillow Color)</h2>
-        <p><strong>Who can use this:</strong> Available to everyone in the server!</p>
-
-        <h3>How It Works</h3>
-        <p>Transforms entire user messages into clean, minimal transparent text images (Red, Blue, Gold) using Pillow (PIL) and sends them via Webhook without bulky background cards. Mode state is toggled per-user.</p>
-        <ul>
-            <li><strong>Red Text Mode:</strong> Converts all posted messages into red transparent images.</li>
-            <li><strong>Blue Text Mode:</strong> Converts all posted messages into blue transparent images.</li>
-            <li><strong>Gold Text Mode:</strong> Converts all posted messages into gold transparent images.</li>
-            <li><strong>Normal Mode:</strong> Deactivates text conversion and posts normally.</li>
-        </ul>
-
-        <h3>Member Commands</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Command</th>
-                    <th>What It Does</th>
-                    <th>Example</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><code>/color</code></td>
-                    <td>Activate a colored truth text mode (Normal, Red, Blue, Gold).</td>
-                    <td><code>/color mode: Red</code></td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-
-    <script>
-        function navigateToFeature(sectionId) {
-            if (sectionId) {
-                const element = document.getElementById(sectionId);
-                if (element) {
-                    element.scrollIntoView({ behavior: 'smooth' });
-                }
+          headings.forEach((heading, index) => {
+            if (!heading.id) {
+              heading.id = 'feature-section-' + index;
             }
-        }
-    </script>
+            const option = document.createElement('option');
+            option.value = heading.id;
+            option.textContent = heading.textContent;
+            featureSelector.appendChild(option);
+          });
+
+          // Handle feature selection jump
+          featureSelector.addEventListener('change', function() {
+            const selectedId = this.value;
+            const targetElement = document.getElementById(selectedId);
+            if (targetElement) {
+              targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        })
+        .catch(error => {
+          console.error("Error loading instructions.md:", error);
+          document.getElementById('markdown-content').innerHTML = `
+            <div class="text-center py-8">
+              <p class="text-red-400 font-bold mb-2">Unable to load instructions documentation.</p>
+              <p class="text-slate-400 text-xs">Ensure 'instructions.md' is placed in the same folder as 'instructions.html'.</p>
+            </div>
+          `;
+        });
+    });
+
+    // Mobile Menu Toggle Script
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+
 </body>
 </html>
