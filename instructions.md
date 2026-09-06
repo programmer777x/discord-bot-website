@@ -17,8 +17,8 @@ The bot keeps your server safe by automatically scanning text messages 24/7. If 
 ### Admin & Moderator Commands
 | Command | What It Does | Example |
 | :--- | :--- | :--- |
-| `/automod_add` | Adds a new word or phrase to the blocked list. | `/automod_add word: spamlink` |
-| `/automod_remove` | Removes a word or phrase from the blocked list. | `/automod_remove word: spamlink` |
+| `/automod word add` | Adds a new word or phrase to the blocked list. | `/automod word add word: spamlink` |
+| `/automod word remove` | Removes a word or phrase from the blocked list. | `/automod word remove word: spamlink` |
 
 ---
 
@@ -31,19 +31,19 @@ This system manages how new members get their roles and access the server. You c
 
 * **Instant Role:** Automatically assigns a default role as soon as someone joins.
 * **Button Verification Panel:** Places a friendly button in your welcome or rules channel. Members simply click **Accept Rules & Verify** to get their role.
-* **Passcode Gatekeeper:** Hides access until new members type a secret password using the `/verify` command.
+* **Passcode Gatekeeper:** Hides access until new members type a secret password using the `/gatekeeper verify` command.
 
 ### Admin & Moderator Commands
 | Command | What It Does | Example |
 | :--- | :--- | :--- |
-| `/set_autorole` | Chooses which role new members receive upon joining or verifying. | `/set_autorole role: @Member` |
-| `/setup_gatekeeper_button` | Posts an interactive verification button panel in the current channel. | `/setup_gatekeeper_button role: @Verified` |
-| `/set_gatekeeper_code` | Sets the secret password members must enter to gain access. | `/set_gatekeeper_code code: SecretRuleCode2026` |
+| `/autorole set` | Chooses which role new members receive upon joining or verifying. | `/autorole set role: @Member` |
+| `/gatekeeper setup role` | Posts an interactive verification button panel in the current channel. | `/gatekeeper setup role role: @Verified` |
+| `/gatekeeper setup code` | Sets the secret password members must enter to gain access. | `/gatekeeper setup code code: SecretRuleCode2026` |
 
 ### Member Commands
 | Command | What It Does | Example |
 | :--- | :--- | :--- |
-| `/verify` | Enter the server's secret password to unlock channels. | `/verify code: SecretRuleCode2026` |
+| `/gatekeeper verify` | Enter the server's secret password to unlock channels. | `/gatekeeper verify code: SecretRuleCode2026` |
 
 ---
 
@@ -60,10 +60,10 @@ Every member receives 100 bonus coins to start! You can claim free daily rewards
 ### Commands for Everyone
 | Command | What It Does | Example |
 | :--- | :--- | :--- |
-| `/daily` | Claim your free daily coins (available once every 24 hours). | `/daily` |
-| `/balance` | Check how many coins you currently have in your wallet. | `/balance` |
-| `/coinflip` | Bet coins on a 50/50 coin toss (Heads or Tails). Win to double your bet! | `/coinflip choice: Heads bet: 50` |
-| `/blackjack` | Play a hand of Blackjack against the bot dealer using interactive Hit and Stand buttons! | `/blackjack bet: 100` |
+| `/economy daily` | Claim your free daily coins (available once every 24 hours). | `/economy daily` |
+| `/economy balance` | Check how many coins you currently have in your wallet. | `/economy balance` |
+| `/games coinflip` | Bet coins on a 50/50 coin toss (Heads or Tails). Win to double your bet! | `/games coinflip choice: Heads bet: 50` |
+| `/games blackjack` | Play a hand of Blackjack against the bot dealer using interactive Hit and Stand buttons! | `/games blackjack bet: 100` |
 
 ---
 
@@ -81,8 +81,8 @@ Transforms user messages into colored text (Red, Blue, Gold) using ANSI code blo
 ### Member Commands
 | Command | What It Does | Example |
 | :--- | :--- | :--- |
-| `/color` | Activate a colored truth mode (Red, Blue, Gold). | `/color mode: Red` |
-| `/uoff` | Turn off truth mode and return to standard text. | `/uoff` |
+| `/truth ansimode` | Activate a colored truth mode (Red, Blue, Gold, or Normal). | `/truth ansimode mode: Red` |
+| `/truth off` | Turn off truth mode and return to standard text. | `/truth off` |
 
 ---
 
@@ -119,4 +119,4 @@ Transforms entire user messages into clean, minimal transparent text images (Red
 ### Member Commands
 | Command | What It Does | Example |
 | :--- | :--- | :--- |
-| `/color` | Activate a colored truth text mode (Normal, Red, Blue, Gold). | `/color mode: Red` |
+| `/truthpillow mode` | Activate a colored truth text mode (Normal, Red, Blue, Gold). | `/truthpillow mode mode: Red` |
