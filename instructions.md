@@ -17,8 +17,8 @@ The bot keeps your server safe by automatically scanning text messages 24/7. If 
 ### Admin & Moderator Commands
 | Command | What It Does | Example |
 | :--- | :--- | :--- |
-| `/automod word add` | Adds a new word or phrase to the blocked list. | `/automod word add word: spamlink` |
-| `/automod word remove` | Removes a word or phrase from the blocked list. | `/automod word remove word: spamlink` |
+| `/word add` | Adds a new word or phrase to the blocked list. | `/word add word: spamlink` |
+| `/word remove` | Removes a word or phrase from the blocked list. | `/word remove word: spamlink` |
 
 ---
 
@@ -37,8 +37,8 @@ This system manages how new members get their roles and access the server. You c
 | Command | What It Does | Example |
 | :--- | :--- | :--- |
 | `/autorole set` | Chooses which role new members receive upon joining or verifying. | `/autorole set role: @Member` |
-| `/gatekeeper setup role` | Posts an interactive verification button panel in the current channel. | `/gatekeeper setup role role: @Verified` |
-| `/gatekeeper setup code` | Sets the secret password members must enter to gain access. | `/gatekeeper setup code code: SecretRuleCode2026` |
+| `/gatekeeper role` | Posts an interactive verification button panel in the current channel. | `/gatekeeper role role: @Verified` |
+| `/gatekeeper code` | Sets the secret password members must enter to gain access. | `/gatekeeper code code: SecretRuleCode2026` |
 
 ### Member Commands
 | Command | What It Does | Example |
@@ -47,7 +47,62 @@ This system manages how new members get their roles and access the server. You c
 
 ---
 
-## 3. Mini-Games & Server Economy
+## 3. Moderation DM Notifications
+
+**Who can manage this:** Server Administrators & Moderators (`Kick Members`, `Ban Members`, and `View Audit Log` permissions required)
+
+### How It Works
+Sends a clear direct message to members when they are kicked or banned so they know the reason and how to appeal, before the moderation action completes.
+
+### Admin & Moderator Commands
+| Command | What It Does | Example |
+| :--- | :--- | :--- |
+| `/mod kick` | DMs the member first, then kicks them after the configured delay. | `/mod kick member: @User reason: Rule violation` |
+| `/mod ban` | DMs the member first, then bans them after the configured delay. | `/mod ban member: @User reason: Spam` |
+| `/config show` | Displays the current moderation DM templates and delay. | `/config show` |
+| `/config kick-message` | Customizes the DM sent before a kick. | `/config kick-message message: You were kicked...` |
+| `/config ban-message` | Customizes the DM sent before a ban. | `/config ban-message message: You were banned...` |
+| `/config appeal-message` | Sets an optional appeal link/instructions appended to kick and ban DMs. | `/config appeal-message message: Appeal at...` |
+| `/config delay` | Sets how many seconds to wait after sending the DM before kicking/banning. | `/config delay seconds: 3` |
+
+---
+
+## 4. Support Ticket System
+
+**Who can manage this:** Server Administrators & Staff (`Manage Channels` permission required)
+
+### How It Works
+Gives your members a private, button-based support desk. Clicking **Create Ticket** opens a private channel visible only to the member and your designated staff role, with built-in claim, close, and transcript tools.
+
+### Admin & Staff Commands
+| Command | What It Does | Example |
+| :--- | :--- | :--- |
+| `/ticket setup` | Configures the ticket category, staff role, and optional transcript log channel. | `/ticket setup category: #Tickets staff_role: @Staff` |
+| `/ticket panel` | Posts the interactive **Create Ticket** button panel in the current channel. | `/ticket panel` |
+| `/ticket claim` | Claims the current ticket as the staff member handling it. | `/ticket claim` |
+| `/ticket add` | Adds a member to the current ticket channel. | `/ticket add member: @Helper` |
+| `/ticket remove` | Removes a member from the current ticket channel. | `/ticket remove member: @Helper` |
+| `/ticket transcript` | Saves a transcript of the current ticket to the log channel. | `/ticket transcript` |
+| `/ticket close` | Closes and archives the current ticket (usable by staff or the ticket owner). | `/ticket close` |
+
+---
+
+## 5. Reaction Roles
+
+**Who can manage this:** Server Administrators (`Manage Roles` and `Add Reactions` permissions required)
+
+### How It Works
+Lets members self-assign roles by reacting to an embed panel. Supports both an interactive step-by-step builder and a fast text-based modal.
+
+### Admin Commands
+| Command | What It Does | Example |
+| :--- | :--- | :--- |
+| `/reactionrole builder` | Opens an interactive panel builder with role pickers and emoji menus. | `/reactionrole builder` |
+| `/reactionrole add` | Quickly creates a panel by pasting `Emoji \| Role Name` lines. | `/reactionrole add` |
+
+---
+
+## 6. Mini-Games & Server Economy
 
 **Who can use this:** Available to everyone in the server!
 
@@ -67,26 +122,41 @@ Every member receives 100 bonus coins to start! You can claim free daily rewards
 
 ---
 
-## 4. Umineko Truths (ANSI)
+## 7. E-Commerce & Wallet System
 
-**Who can use this:** Available to everyone in the server!
-
-### How It Works
-Transforms user messages into colored text (Red, Blue, Gold) using ANSI code blocks via webhooks to preserve user identity. Once a color mode is selected, your text messages will automatically be reformatted into code blocks.
-
-* **Red Truth:** Displays text in red ANSI formatting.
-* **Blue Truth:** Displays text in blue ANSI formatting.
-* **Gold Truth:** Displays text in gold ANSI formatting.
+**Who can use this:** Members can use `/ewallet` and `/shop`; Admins manage inventory, balances, and storefront webhooks (`Manage Roles` permission required for role fulfillment).
 
 ### Member Commands
 | Command | What It Does | Example |
 | :--- | :--- | :--- |
-| `/truth ansimode` | Activate a colored truth mode (Red, Blue, Gold, or Normal). | `/truth ansimode mode: Red` |
-| `/truth off` | Turn off truth mode and return to standard text. | `/truth off` |
+| `/ewallet balance` | Check your wallet balance and recent transactions. | `/ewallet balance` |
+| `/ewallet transfer` | Send credits to another server member (when enabled). | `/ewallet transfer member: @User amount: 50` |
+| `/shop list` | Browse active digital products in the server shop. | `/shop list` |
+| `/shop buy` | Purchase a product using your wallet balance (auto-delivers roles or license keys). | `/shop buy item_id: vip_pass` |
+
+### Admin Commands
+| Command | What It Does | Example |
+| :--- | :--- | :--- |
+| `/admin add` / `/admin remove` | Add or remove credits from a member's wallet. | `/admin add member: @User amount: 100` |
+| `/admin link-email` | Link a store customer email to a Discord member for webhook fulfillment. | `/admin link-email member: @User email: user@example.com` |
+| `/product add` / `remove` / `list` | Create, deactivate, or inspect shop products. | `/product list` |
+| `/config show` / `transfers` / `currency` / `starter-balance` / `webhook-secret` | View or update economy and storefront webhook settings. | `/config show` |
+| `/orders list` | View recent orders and their fulfillment status. | `/orders list` |
 
 ---
 
-## 5. Umineko Truths (Pillow)
+## 8. AI Chat & Text-to-Speech
+
+**Who can use this:** Available in servers and DMs!
+
+| Command | What It Does | Example |
+| :--- | :--- | :--- |
+| `/chat` | Send a prompt directly to the local AI assistant. | `/chat message: Summarize this idea` |
+| `/tts` | Convert text into speech audio using the local TTS service. | `/tts text: Welcome to the server!` |
+
+---
+
+## 9. Umineko Truths (Pillow)
 
 **Who can use this:** Available to everyone in the server!
 
@@ -101,22 +171,3 @@ Transforms user messages into clean, minimal transparent text images using Pillo
 * `!r This is the absolute truth! r!`
 * `!b Counter-argument goes here. b!`
 * `!g Golden truth statement. g!`
-
----
-
-## 6. Umineko Truths (Pillow Color)
-
-**Who can use this:** Available to everyone in the server!
-
-### How It Works
-Transforms entire user messages into clean, minimal transparent text images (Red, Blue, Gold) using Pillow (PIL) and sends them via Webhook without bulky background cards. Mode state is toggled per-user.
-
-* **Red Text Mode:** Converts all posted messages into red transparent images.
-* **Blue Text Mode:** Converts all posted messages into blue transparent images.
-* **Gold Text Mode:** Converts all posted messages into gold transparent images.
-* **Normal Mode:** Deactivates text conversion and posts normally.
-
-### Member Commands
-| Command | What It Does | Example |
-| :--- | :--- | :--- |
-| `/truthpillow mode` | Activate a colored truth text mode (Normal, Red, Blue, Gold). | `/truthpillow mode mode: Red` |
