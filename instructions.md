@@ -145,15 +145,31 @@ Every member receives 100 bonus coins to start! You can claim free daily rewards
 
 ---
 
-## 8. AI Chat & Text-to-Speech
+## 8. AI Companion & Voice
 
-**Who can use this:** Available in servers and DMs!
+**Who can use this:** Chat, voice, status, and personal memory commands work for everyone (in servers and DMs). Setup and control commands are for Server Admins and the Bot Owner.
 
 | Command | What It Does | Example |
 | :--- | :--- | :--- |
-| `/chat` | Send a prompt directly to the local AI assistant. | `/chat message: Summarize this idea` |
-| `/tts` | Convert text into speech audio using the local TTS service. | `/tts text: Welcome to the server!` |
-
+| `/chat` | Quick shortcut to chat with the AI companion. | `/chat message: Hey, what's up?` |
+| `/companion chat` | Send a message to the AI companion. | `/companion chat message: Tell me a joke` |
+| `/companion tts` | Turn text into voice audio (saves your voice pick). | `/companion tts text: Welcome! voice: English (Female)` |
+| `/companion memory view` | See what the AI companion remembers about you. | `/companion memory view` |
+| `/companion memory clear` | Delete your saved memories. | `/companion memory clear` |
+| `/companion status` | Check active channels, mode, timing, and allowed bots. | `/companion status` |
+| `/companion mode` | *(Admin)* Switch between Friend, Playful, Chill, or Assistant. | `/companion mode mode: Casual Friend (Default)` |
+| `/companion pause` | *(Admin)* Pause auto-replies in this channel or server. | `/companion pause scope: This Channel minutes: 15` |
+| `/companion resume` | *(Admin)* Turn auto-replies back on right away. | `/companion resume` |
+| `/companion stop` | *(Admin)* Stop a bot-to-bot loop and pause for 60s. | `/companion stop` |
+| `/companion say` | *(Admin)* Have the companion post a message in chat. | `/companion say message: Hey everyone!` |
+| `/companion replyto` | *(Admin)* Tell the companion to reply to someone's last message. | `/companion replyto target: @Mika` |
+| `/companion setup channel` | *(Admin)* Turn auto-reply on or off in a specific channel. | `/companion setup channel action: Add channel: #hangout` |
+| `/companion setup allowbot` | *(Admin)* Allow another AI bot to chat here safely. | `/companion setup allowbot action: Add bot_id: @Mika` |
+| `/companion setup persona` | *(Admin)* Set your bot's custom name and personality. | `/companion setup persona name: Nova style: friendly` |
+| `/companion setup chimein` | *(Admin)* Turn bot-to-bot chime-ins On or Off. | `/companion setup chimein enabled: On` |
+| `/companion setup timing` | *(Admin)* Adjust reply cooldown and typing delay (seconds). | `/companion setup timing cooldown: 2 delay: 2` |
+| `/companion setup idlechat` | *(Admin)* Turn quiet-chat topic starters On/Off and set minutes. | `/companion setup idlechat enabled: On min_minutes: 15 max_minutes: 45` |
+| `/companion cleanup` | *(Admin)* Clean up old or junk memories right away. | `/companion cleanup` |
 ---
 
 ## 9. Umineko Truths (Pillow)

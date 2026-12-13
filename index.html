@@ -277,9 +277,57 @@
       <div data-category="utility" class="cmd-item glass-card p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-2">
         <div class="flex items-center space-x-3">
           <code class="bg-slate-800 text-discord px-2.5 py-1 rounded font-mono text-sm font-semibold">/chat [message]</code>
-          <span class="text-slate-200 text-sm font-medium">Send a prompt to the AI assistant in servers or DMs.</span>
+          <span class="text-slate-200 text-sm font-medium">Quick shortcut to chat with the AI companion in servers or DMs.</span>
         </div>
         <span class="text-xs text-slate-500 bg-slate-800/60 px-2 py-1 rounded self-start md:self-auto">Everyone</span>
+      </div>
+
+      <div data-category="utility" class="cmd-item glass-card p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div class="flex items-center space-x-3">
+          <code class="bg-slate-800 text-discord px-2.5 py-1 rounded font-mono text-sm font-semibold">/companion tts [text] [voice]</code>
+          <span class="text-slate-200 text-sm font-medium">Turn text into voice audio and save your preferred voice style.</span>
+        </div>
+        <span class="text-xs text-slate-500 bg-slate-800/60 px-2 py-1 rounded self-start md:self-auto">Everyone</span>
+      </div>
+
+      <div data-category="utility" class="cmd-item glass-card p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div class="flex items-center space-x-3">
+          <code class="bg-slate-800 text-discord px-2.5 py-1 rounded font-mono text-sm font-semibold">/companion memory view|clear</code>
+          <span class="text-slate-200 text-sm font-medium">Check or wipe what the AI companion remembers about you.</span>
+        </div>
+        <span class="text-xs text-slate-500 bg-slate-800/60 px-2 py-1 rounded self-start md:self-auto">Everyone</span>
+      </div>
+
+      <div data-category="utility" class="cmd-item glass-card p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div class="flex items-center space-x-3">
+          <code class="bg-slate-800 text-discord px-2.5 py-1 rounded font-mono text-sm font-semibold">/companion status</code>
+          <span class="text-slate-200 text-sm font-medium">Check active auto-reply channels, personality mode, timing, and allowed bots.</span>
+        </div>
+        <span class="text-xs text-slate-500 bg-slate-800/60 px-2 py-1 rounded self-start md:self-auto">Everyone</span>
+      </div>
+
+      <div data-category="admin" class="cmd-item glass-card p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div class="flex items-center space-x-3">
+          <code class="bg-slate-800 text-discord px-2.5 py-1 rounded font-mono text-sm font-semibold">/companion mode [mode]</code>
+          <span class="text-slate-200 text-sm font-medium">Switch personality mode (Casual Friend, Playful, Chill, or Helpful Assistant).</span>
+        </div>
+        <span class="text-xs text-amber-400 bg-amber-950/50 px-2 py-1 rounded self-start md:self-auto">Admin</span>
+      </div>
+
+      <div data-category="admin" class="cmd-item glass-card p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div class="flex items-center space-x-3">
+          <code class="bg-slate-800 text-discord px-2.5 py-1 rounded font-mono text-sm font-semibold">/companion pause|resume|stop</code>
+          <span class="text-slate-200 text-sm font-medium">Pause, resume, or immediately stop companion auto-replies in a channel or server.</span>
+        </div>
+        <span class="text-xs text-amber-400 bg-amber-950/50 px-2 py-1 rounded self-start md:self-auto">Admin</span>
+      </div>
+
+      <div data-category="admin" class="cmd-item glass-card p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div class="flex items-center space-x-3">
+          <code class="bg-slate-800 text-discord px-2.5 py-1 rounded font-mono text-sm font-semibold">/companion setup channel|allowbot|persona|chimein|timing|idlechat</code>
+          <span class="text-slate-200 text-sm font-medium">Configure hangout channels, allowed bots, custom name, chime-ins, timing, and idle topics.</span>
+        </div>
+        <span class="text-xs text-amber-400 bg-amber-950/50 px-2 py-1 rounded self-start md:self-auto">Admin</span>
       </div>
     </div>
   </section>
