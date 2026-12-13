@@ -169,6 +169,8 @@ Every member receives 100 bonus coins to start! You can claim free daily rewards
 | `/companion setup chimein` | *(Admin)* Turn bot-to-bot chime-ins On or Off. | `/companion setup chimein enabled: On` |
 | `/companion setup timing` | *(Admin)* Adjust reply cooldown and typing delay (seconds). | `/companion setup timing cooldown: 2 delay: 2` |
 | `/companion setup idlechat` | *(Admin)* Turn quiet-chat topic starters On/Off and set minutes. | `/companion setup idlechat enabled: On min_minutes: 15 max_minutes: 45` |
+| `/companion setup reactions` | *(Admin)* Turn context-matched emoji reactions On or Off. | `/companion setup reactions enabled: On` |
+| `/companion setup model` | *(Admin)* Switch the active chat LLM model without restarting. | `/companion setup model preset: Groq: openai/gpt-oss-20b (Balanced)` |
 | `/companion cleanup` | *(Admin)* Clean up old or junk memories right away. | `/companion cleanup` |
 ---
 
