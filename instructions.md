@@ -1,191 +1,206 @@
 # Discord Bot Feature Guide
 
----
-
 ## 1. Auto-Moderation System
 
 **Who can manage this:** Server Administrators & Moderators (`Manage Messages` permission required)
 
 ### How It Protects Your Server
+
 The bot keeps your server safe by automatically scanning text messages 24/7. If a non-admin posts something that violates community rules, the bot instantly deletes the message and posts a quick warning that disappears after 5 seconds.
 
 * **Banned Words Filter:** Automatically blocks messages containing words or phrases on your banned list.
+
 * **Invite Link Blocker:** Stops unauthorized Discord server invite links (`discord.gg/...`) from being posted.
+
 * **Anti-Spam Protection:** Automatically flags and deletes messages that tag 5 or more members or roles at once.
+
 * **Staff Exemption:** Administrators and moderators are automatically exempt from these restrictions.
 
 ### Admin & Moderator Commands
-| Command | What It Does | Example |
-| :--- | :--- | :--- |
-| `/word add` | Adds a new word or phrase to the blocked list. | `/word add word: spamlink` |
-| `/word remove` | Removes a word or phrase from the blocked list. | `/word remove word: spamlink` |
 
----
+| Command | What It Does | Example | 
+| ----- | ----- | ----- | 
+| `/word add` | Adds a new word or phrase to the blocked list. | `/word add word: spamlink` | 
+| `/word remove` | Removes a word or phrase from the blocked list. | `/word remove word: spamlink` | 
 
 ## 2. Auto-Role & Server Verification
 
 **Who can manage this:** Server Administrators & Moderators (`Manage Roles` permission required)
 
 ### How It Welcomes New Members
+
 This system manages how new members get their roles and access the server. You can choose one of three setup styles:
 
 * **Instant Role:** Automatically assigns a default role as soon as someone joins.
+
 * **Button Verification Panel:** Places a friendly button in your welcome or rules channel. Members simply click **Accept Rules & Verify** to get their role.
+
 * **Passcode Gatekeeper:** Hides access until new members type a secret password using the `/gatekeeper verify` command.
 
 ### Admin & Moderator Commands
-| Command | What It Does | Example |
-| :--- | :--- | :--- |
-| `/autorole set` | Chooses which role new members receive upon joining or verifying. | `/autorole set role: @Member` |
-| `/gatekeeper role` | Posts an interactive verification button panel in the current channel. | `/gatekeeper role role: @Verified` |
-| `/gatekeeper code` | Sets the secret password members must enter to gain access. | `/gatekeeper code code: SecretRuleCode2026` |
+
+| Command | What It Does | Example | 
+| ----- | ----- | ----- | 
+| `/autorole set` | Chooses which role new members receive upon joining or verifying. | `/autorole set role: @Member` | 
+| `/gatekeeper role` | Posts an interactive verification button panel in the current channel. | `/gatekeeper role role: @Verified` | 
+| `/gatekeeper code` | Sets the secret password members must enter to gain access. | `/gatekeeper code code: SecretRuleCode2026` | 
 
 ### Member Commands
-| Command | What It Does | Example |
-| :--- | :--- | :--- |
-| `/gatekeeper verify` | Enter the server's secret password to unlock channels. | `/gatekeeper verify code: SecretRuleCode2026` |
 
----
+| Command | What It Does | Example | 
+| ----- | ----- | ----- | 
+| `/gatekeeper verify` | Enter the server's secret password to unlock channels. | `/gatekeeper verify code: SecretRuleCode2026` | 
 
 ## 3. Moderation DM Notifications
 
 **Who can manage this:** Server Administrators & Moderators (`Kick Members`, `Ban Members`, and `View Audit Log` permissions required)
 
 ### How It Works
+
 Sends a clear direct message to members when they are kicked or banned so they know the reason and how to appeal, before the moderation action completes.
 
 ### Admin & Moderator Commands
-| Command | What It Does | Example |
-| :--- | :--- | :--- |
-| `/mod kick` | DMs the member first, then kicks them after the configured delay. | `/mod kick member: @User reason: Rule violation` |
-| `/mod ban` | DMs the member first, then bans them after the configured delay. | `/mod ban member: @User reason: Spam` |
-| `/config show` | Displays the current moderation DM templates and delay. | `/config show` |
-| `/config kick-message` | Customizes the DM sent before a kick. | `/config kick-message message: You were kicked...` |
-| `/config ban-message` | Customizes the DM sent before a ban. | `/config ban-message message: You were banned...` |
-| `/config appeal-message` | Sets an optional appeal link/instructions appended to kick and ban DMs. | `/config appeal-message message: Appeal at...` |
-| `/config delay` | Sets how many seconds to wait after sending the DM before kicking/banning. | `/config delay seconds: 3` |
 
----
+| Command | What It Does | Example | 
+| ----- | ----- | ----- | 
+| `/mod kick` | DMs the member first, then kicks them after the configured delay. | `/mod kick member: @User reason: Rule violation` | 
+| `/mod ban` | DMs the member first, then bans them after the configured delay. | `/mod ban member: @User reason: Spam` | 
+| `/config show` | Displays the current moderation DM templates and delay. | `/config show` | 
+| `/config kick-message` | Customizes the DM sent before a kick. | `/config kick-message message: You were kicked...` | 
+| `/config ban-message` | Customizes the DM sent before a ban. | `/config ban-message message: You were banned...` | 
+| `/config appeal-message` | Sets an optional appeal link/instructions appended to kick and ban DMs. | `/config appeal-message message: Appeal at...` | 
+| `/config delay` | Sets how many seconds to wait after sending the DM before kicking/banning. | `/config delay seconds: 3` | 
 
 ## 4. Support Ticket System
 
 **Who can manage this:** Server Administrators & Staff (`Manage Channels` permission required)
 
 ### How It Works
+
 Gives your members a private, button-based support desk. Clicking **Create Ticket** opens a private channel visible only to the member and your designated staff role, with built-in claim, close, and transcript tools.
 
 ### Admin & Staff Commands
-| Command | What It Does | Example |
-| :--- | :--- | :--- |
-| `/ticket setup` | Configures the ticket category, staff role, and optional transcript log channel. | `/ticket setup category: #Tickets staff_role: @Staff` |
-| `/ticket panel` | Posts the interactive **Create Ticket** button panel in the current channel. | `/ticket panel` |
-| `/ticket claim` | Claims the current ticket as the staff member handling it. | `/ticket claim` |
-| `/ticket add` | Adds a member to the current ticket channel. | `/ticket add member: @Helper` |
-| `/ticket remove` | Removes a member from the current ticket channel. | `/ticket remove member: @Helper` |
-| `/ticket transcript` | Saves a transcript of the current ticket to the log channel. | `/ticket transcript` |
-| `/ticket close` | Closes and archives the current ticket (usable by staff or the ticket owner). | `/ticket close` |
 
----
+| Command | What It Does | Example | 
+| ----- | ----- | ----- | 
+| `/ticket setup` | Configures the ticket category, staff role, and optional transcript log channel. | `/ticket setup category: #Tickets staff_role: @Staff` | 
+| `/ticket panel` | Posts the interactive **Create Ticket** button panel in the current channel. | `/ticket panel` | 
+| `/ticket claim` | Claims the current ticket as the staff member handling it. | `/ticket claim` | 
+| `/ticket add` | Adds a member to the current ticket channel. | `/ticket add member: @Helper` | 
+| `/ticket remove` | Removes a member from the current ticket channel. | `/ticket remove member: @Helper` | 
+| `/ticket transcript` | Saves a transcript of the current ticket to the log channel. | `/ticket transcript` | 
+| `/ticket close` | Closes and archives the current ticket (usable by staff or the ticket owner). | `/ticket close` | 
 
 ## 5. Reaction Roles
 
 **Who can manage this:** Server Administrators (`Manage Roles` and `Add Reactions` permissions required)
 
 ### How It Works
+
 Lets members self-assign roles by reacting to an embed panel. Supports both an interactive step-by-step builder and a fast text-based modal.
 
 ### Admin Commands
-| Command | What It Does | Example |
-| :--- | :--- | :--- |
-| `/reactionrole builder` | Opens an interactive panel builder with role pickers and emoji menus. | `/reactionrole builder` |
-| `/reactionrole add` | Quickly creates a panel by pasting `Emoji \| Role Name` lines. | `/reactionrole add` |
 
----
+| Command | What It Does | Example | 
+| ----- | ----- | ----- | 
+| `/reactionrole builder` | Opens an interactive panel builder with role pickers and emoji menus. | `/reactionrole builder` | 
+| `/reactionrole add` | Quickly creates a panel by pasting `Emoji | Role Name` lines. | `/reactionrole add` | 
 
 ## 6. Mini-Games & Server Economy
 
 **Who can use this:** Available to everyone in the server!
 
 ### How the Economy Works
+
 Every member receives 100 bonus coins to start! You can claim free daily rewards, check your wallet, or play fun mini-games to build up your coin balance.
 
 * **Daily Coins:** Collect 100 to 250 free coins every 24 hours.
+
 * **Starting Balance:** Every new user starts with 100 coins automatically.
 
 ### Commands for Everyone
-| Command | What It Does | Example |
-| :--- | :--- | :--- |
-| `/economy daily` | Claim your free daily coins (available once every 24 hours). | `/economy daily` |
-| `/economy balance` | Check how many coins you currently have in your wallet. | `/economy balance` |
-| `/games coinflip` | Bet coins on a 50/50 coin toss (Heads or Tails). Win to double your bet! | `/games coinflip choice: Heads bet: 50` |
-| `/games blackjack` | Play a hand of Blackjack against the bot dealer using interactive Hit and Stand buttons! | `/games blackjack bet: 100` |
 
----
+| Command | What It Does | Example | 
+| ----- | ----- | ----- | 
+| `/economy daily` | Claim your free daily coins (available once every 24 hours). | `/economy daily` | 
+| `/economy balance` | Check how many coins you currently have in your wallet. | `/economy balance` | 
+| `/games coinflip` | Bet coins on a 50/50 coin toss (Heads or Tails). Win to double your bet! | `/games coinflip choice: Heads bet: 50` | 
+| `/games blackjack` | Play a hand of Blackjack against the bot dealer using interactive Hit and Stand buttons! | `/games blackjack bet: 100` | 
 
 ## 7. E-Commerce & Wallet System
 
 **Who can use this:** Members can use `/ewallet` and `/shop`; Admins manage inventory, balances, and storefront webhooks (`Manage Roles` permission required for role fulfillment).
 
 ### Member Commands
-| Command | What It Does | Example |
-| :--- | :--- | :--- |
-| `/ewallet balance` | Check your wallet balance and recent transactions. | `/ewallet balance` |
-| `/ewallet transfer` | Send credits to another server member (when enabled). | `/ewallet transfer member: @User amount: 50` |
-| `/shop list` | Browse active digital products in the server shop. | `/shop list` |
-| `/shop buy` | Purchase a product using your wallet balance (auto-delivers roles or license keys). | `/shop buy item_id: vip_pass` |
+
+| Command | What It Does | Example | 
+| ----- | ----- | ----- | 
+| `/ewallet balance` | Check your wallet balance and recent transactions. | `/ewallet balance` | 
+| `/ewallet transfer` | Send credits to another server member (when enabled). | `/ewallet transfer member: @User amount: 50` | 
+| `/shop list` | Browse active digital products in the server shop. | `/shop list` | 
+| `/shop buy` | Purchase a product using your wallet balance (auto-delivers roles or license keys). | `/shop buy item_id: vip_pass` | 
 
 ### Admin Commands
-| Command | What It Does | Example |
-| :--- | :--- | :--- |
-| `/admin add` / `/admin remove` | Add or remove credits from a member's wallet. | `/admin add member: @User amount: 100` |
-| `/admin link-email` | Link a store customer email to a Discord member for webhook fulfillment. | `/admin link-email member: @User email: user@example.com` |
-| `/product add` / `remove` / `list` | Create, deactivate, or inspect shop products. | `/product list` |
-| `/config show` / `transfers` / `currency` / `starter-balance` / `webhook-secret` | View or update economy and storefront webhook settings. | `/config show` |
-| `/orders list` | View recent orders and their fulfillment status. | `/orders list` |
 
----
+| Command | What It Does | Example | 
+| ----- | ----- | ----- | 
+| `/admin add` / `/admin remove` | Add or remove credits from a member's wallet. | `/admin add member: @User amount: 100` | 
+| `/admin link-email` | Link a store customer email to a Discord member for webhook fulfillment. | `/admin link-email member: @User email: user@example.com` | 
+| `/product add` / `remove` / `list` | Create, deactivate, or inspect shop products. | `/product list` | 
+| `/config show` / `transfers` / `currency` / `starter-balance` / `webhook-secret` | View or update economy and storefront webhook settings. | `/config show` | 
+| `/orders list` | View recent orders and their fulfillment status. | `/orders list` | 
 
 ## 8. AI Companion & Voice
 
 **Who can use this:** Chat, voice, status, and personal memory commands work for everyone (in servers and DMs). Setup and control commands are for Server Admins and the Bot Owner.
 
-| Command | What It Does | Example |
-| :--- | :--- | :--- |
-| `/chat` | Quick shortcut to chat with the AI companion. | `/chat message: Hey, what's up?` |
-| `/companion chat` | Send a message to the AI companion. | `/companion chat message: Tell me a joke` |
-| `/companion tts` | Turn text into voice audio (saves your voice pick). | `/companion tts text: Welcome! voice: English (Female)` |
-| `/companion memory view` | See what the AI companion remembers about you. | `/companion memory view` |
-| `/companion memory clear` | Delete your saved memories. | `/companion memory clear` |
-| `/companion status` | Check active channels, mode, timing, and allowed bots. | `/companion status` |
-| `/companion mode` | *(Admin)* Switch between Friend, Playful, Chill, or Assistant. | `/companion mode mode: Casual Friend (Default)` |
-| `/companion pause` | *(Admin)* Pause auto-replies in this channel or server. | `/companion pause scope: This Channel minutes: 15` |
-| `/companion resume` | *(Admin)* Turn auto-replies back on right away. | `/companion resume` |
-| `/companion stop` | *(Admin)* Stop a bot-to-bot loop and pause for 60s. | `/companion stop` |
+| Command | What It Does | Example | 
+| ----- | ----- | ----- | 
+| `/chat` | Quick shortcut to chat with the AI companion. | `/chat message: Hey, what's up?` | 
+| `/companion chat` | Send a message to the AI companion. | `/companion chat message: Tell me a joke` | 
+| `/companion tts` | Turn text into voice audio (saves your voice pick). | `/companion tts text: Welcome! voice: English (Female)` | 
+| `/companion memory view` | See what the AI companion remembers about you. | `/companion memory view` | 
+| `/companion memory clear` | Delete your saved memories. | `/companion memory clear` | 
+| `/companion status` | Check active channels, mode, timing, and allowed bots. | `/companion status` | 
+| `/companion mode` | *(Admin)* Switch between Friend, Playful, Chill, or Assistant. | `/companion mode mode: Casual Friend (Default)` | 
+| `/companion pause` | *(Admin)* Pause auto-replies in this channel or server. | `/companion pause scope: This Channel minutes: 15` | 
+| `/companion resume` | *(Admin)* Turn auto-replies back on right away. | `/companion resume` | 
+| `/companion stop` | *(Admin)* Stop a bot-to-bot loop and pause for 60s. | `/companion stop` | 
 | `/companion say` | *(Admin)* Have the companion post a message in chat. | `/companion say message: Hey everyone!` |
-| `/companion replyto` | *(Admin)* Tell the companion to reply to someone's last message. | `/companion replyto target: @Mika` |
-| `/companion setup channel` | *(Admin)* Turn auto-reply on or off in a specific channel. | `/companion setup channel action: Add channel: #hangout` |
-| `/companion setup allowbot` | *(Admin)* Allow another AI bot to chat here safely. | `/companion setup allowbot action: Add bot_id: @Mika` |
-| `/companion setup persona` | *(Admin)* Set your bot's custom name and personality. | `/companion setup persona name: Nova style: friendly` |
-| `/companion setup chimein` | *(Admin)* Turn bot-to-bot chime-ins On or Off. | `/companion setup chimein enabled: On` |
-| `/companion setup timing` | *(Admin)* Adjust reply cooldown and typing delay (seconds). | `/companion setup timing cooldown: 2 delay: 2` |
-| `/companion setup idlechat` | *(Admin)* Turn quiet-chat topic starters On/Off and set minutes. | `/companion setup idlechat enabled: On min_minutes: 15 max_minutes: 45` |
-| `/companion setup reactions` | *(Admin)* Turn context-matched emoji reactions On or Off. | `/companion setup reactions enabled: On` |
-| `/companion setup model` | *(Admin)* Switch the active chat LLM model without restarting. | `/companion setup model preset: Groq: openai/gpt-oss-20b (Balanced)` |
+| `/companion cue` | *(Admin)* Give the companion an idea of what to say to someone in her own voice. | `/companion cue target: @Alex idea: ask how their project went` | 
+| `/companion replyto` | *(Admin)* Tell the companion to reply to someone's last message. | `/companion replyto target: @Mika` | 
+| `/companion setup channel` | *(Admin)* Turn auto-reply on or off in a specific channel. | `/companion setup channel action: Add channel: #hangout` | 
+| `/companion setup allowbot` | *(Admin)* Allow another AI bot to chat here safely. | `/companion setup allowbot action: Add bot_id: @Mika` | 
+| `/companion setup persona` | *(Admin)* Set your bot's custom name, personality, and Auto/Locked mood mode. | `/companion setup persona name: Nova style: friendly auto_mood: Auto (Dynamic Mood)` | 
+| `/companion setup chimein` | *(Admin)* Turn bot-to-bot chime-ins On or Off. | `/companion setup chimein enabled: On` | 
+| `/companion setup timing` | *(Admin)* Adjust reply cooldown and typing delay (seconds). | `/companion setup timing cooldown: 2 delay: 2` | 
+| `/companion setup idlechat` | *(Admin)* Turn quiet-chat topic starters On/Off and set minutes. | `/companion setup idlechat enabled: On min_minutes: 15 max_minutes: 45` | 
+| `/companion setup reactions` | *(Admin)* Turn context-matched emoji reactions On or Off. | `/companion setup reactions enabled: On` | 
+| `/companion setup model` | *(Admin)* Switch the active chat LLM model without restarting. | `/companion setup model preset: Groq: openai/gpt-oss-20b (Balanced)` | 
+| `/companion setup power` | *(Admin)* Turn the AI companion completely ON or OFF for this server (persists across restarts). | `/companion setup power enabled: Off (Silent in this server)` |
+| `/companion presence` | *(Owner)* Set the bot's global Discord status dot (Online, Invisible/Offline, Idle, or DND). | `/companion presence status: Invisible / Appears Offline` |
 | `/companion cleanup` | *(Admin)* Clean up old or junk memories right away. | `/companion cleanup` |
----
+
+> **Tip:** Admins/owners can also say *"good night"* or *"wrap things up"* in chat to have her say good night to recent speakers and pause that channel until `@mentioned`. For multi-bot stats, chat logs, nicknames, and quick server controls, run `python command_center.py`. 
 
 ## 9. Umineko Truths (Pillow)
 
 **Who can use this:** Available to everyone in the server!
 
 ### How It Works
+
 Transforms user messages into clean, minimal transparent text images using Pillow (PIL) and posts them via webhooks. Supports inline tag syntax directly inside your text messages.
 
 * **Inline Red Text:** Enclose text inside `!r` and `r!` tags.
+
 * **Inline Blue Text:** Enclose text inside `!b` and `b!` tags.
+
 * **Inline Gold Text:** Enclose text inside `!g` and `g!` tags.
 
 ### Usage Examples
+
 * `!r This is the absolute truth! r!`
+
 * `!b Counter-argument goes here. b!`
+
 * `!g Golden truth statement. g!`
