@@ -42,8 +42,8 @@ This system manages how new members get their roles and access the server. You c
 | Command | What It Does | Example |
 | --- | --- | --- |
 | `/autorole set` | Chooses which role new members receive upon joining or verifying. | `/autorole set role: @Member` |
-| `/gatekeeper role` | Posts an interactive verification button panel in the current channel. | `/gatekeeper role role: @Verified` |
-| `/gatekeeper code` | Sets the secret password members must enter to gain access. | `/gatekeeper code code: SecretRuleCode2026` |
+| `/gatekeeper setup role` | Posts an interactive verification button panel in the current channel. | `/gatekeeper setup role role: @Verified` |
+| `/gatekeeper setup code` | Sets the secret password members must enter to gain access. | `/gatekeeper setup code code: SecretRuleCode2026` |
 
 ### Member Commands
 
@@ -65,11 +65,11 @@ Sends a clear direct message to members when they are kicked or banned so they k
 | --- | --- | --- |
 | `/mod kick` | DMs the member first, then kicks them after the configured delay. | `/mod kick member: @User reason: Rule violation` |
 | `/mod ban` | DMs the member first, then bans them after the configured delay. | `/mod ban member: @User reason: Spam` |
-| `/config show` | Displays the current moderation DM templates and delay. | `/config show` |
-| `/config kick-message` | Customizes the DM sent before a kick. | `/config kick-message message: You were kicked...` |
-| `/config ban-message` | Customizes the DM sent before a ban. | `/config ban-message message: You were banned...` |
-| `/config appeal-message` | Sets an optional appeal link/instructions appended to kick and ban DMs. | `/config appeal-message message: Appeal at...` |
-| `/config delay` | Sets how many seconds to wait after sending the DM before kicking/banning. | `/config delay seconds: 3` |
+| `/mod config show` | Displays the current moderation DM templates and delay. | `/mod config show` |
+| `/mod config kick-message` | Customizes the DM sent before a kick. | `/mod config kick-message text: You were kicked...` |
+| `/mod config ban-message` | Customizes the DM sent before a ban. | `/mod config ban-message text: You were banned...` |
+| `/mod config appeal-message` | Sets or clears an optional appeal link/instructions appended to kick and ban DMs. | `/mod config appeal-message text: Appeal at...` |
+| `/mod config delay` | Sets how many seconds to wait after sending the DM before kicking/banning (1–30). | `/mod config delay seconds: 3` |
 
 ## 4. Support Ticket System
 
@@ -129,7 +129,7 @@ Every member receives 100 bonus coins to start! You can claim free daily rewards
 
 ## 7. E-Commerce & Wallet System
 
-**Who can use this:** Members can use `/ewallet` and `/shop`; Admins manage inventory, balances, and storefront webhooks (`Manage Roles` permission required for role fulfillment).
+**Who can use this:** All commands live under `/ewallet`. Members can use `/ewallet balance`, `/ewallet transfer`, and `/ewallet shop`; Admins manage inventory, balances, settings, orders, and storefront webhooks (`Manage Roles` permission required for role fulfillment).
 
 ### Member Commands
 
@@ -137,18 +137,18 @@ Every member receives 100 bonus coins to start! You can claim free daily rewards
 | --- | --- | --- |
 | `/ewallet balance` | Check your wallet balance and recent transactions. | `/ewallet balance` |
 | `/ewallet transfer` | Send credits to another server member (when enabled). | `/ewallet transfer member: @User amount: 50` |
-| `/shop list` | Browse active digital products in the server shop. | `/shop list` |
-| `/shop buy` | Purchase a product using your wallet balance (auto-delivers roles or license keys). | `/shop buy item_id: vip_pass` |
+| `/ewallet shop list` | Browse active digital products in the server shop. | `/ewallet shop list` |
+| `/ewallet shop buy` | Purchase a product using your wallet balance (auto-delivers roles or license keys). | `/ewallet shop buy item_id: vip_pass` |
 
 ### Admin Commands
 
 | Command | What It Does | Example |
 | --- | --- | --- |
-| `/admin add` / `/admin remove` | Add or remove credits from a member's wallet. | `/admin add member: @User amount: 100` |
-| `/admin link-email` | Link a store customer email to a Discord member for webhook fulfillment. | `/admin link-email member: @User email: user@example.com` |
-| `/product add` / `remove` / `list` | Create, deactivate, or inspect shop products. | `/product list` |
-| `/config show` / `transfers` / `currency` / `starter-balance` / `webhook-secret` | View or update economy and storefront webhook settings. | `/config show` |
-| `/orders list` | View recent orders and their fulfillment status. | `/orders list` |
+| `/ewallet admin add` / `remove` | Add or remove credits from a member's wallet. | `/ewallet admin add member: @User amount: 100` |
+| `/ewallet admin link-email` | Link a store customer email to a Discord member for webhook fulfillment. | `/ewallet admin link-email email: user@example.com member: @User` |
+| `/ewallet product add` / `remove` / `list` | Create, deactivate, or inspect shop products. | `/ewallet product list` |
+| `/ewallet config show` / `transfers` / `currency` / `starter-balance` / `webhook-secret` | View or update economy and storefront webhook settings. | `/ewallet config show` |
+| `/ewallet orders list` | View recent orders and their fulfillment status. | `/ewallet orders list` |
 
 ## 8. AI Companion & Voice
 
