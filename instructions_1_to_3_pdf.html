@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LuMiBot - Client Guide: Features 1 to 3</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 15mm;
+      background-color: #f8fafc;
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "LuMiBot Client Guide • Features 1-3";
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      font-size: 10.5pt;
+      line-height: 1.5;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      padding: 24px 28px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .header h1 {
+      margin: 0 0 6px 0;
+      font-size: 22pt;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .header h1 span {
+      color: #6366f1;
+    }
+
+    .header p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 11pt;
+    }
+
+    .toc {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .toc h3 {
+      margin: 0 0 10px 0;
+      font-size: 11pt;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .toc ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #475569;
+    }
+
+    .toc li {
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      page-break-inside: avoid;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-number {
+      background: #6366f1;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 11pt;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: 15pt;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      margin-bottom: 12px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .feature-desc {
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .feature-desc ul {
+      margin: 6px 0 12px 0;
+      padding-left: 18px;
+    }
+
+    .feature-desc li {
+      margin-bottom: 4px;
+    }
+
+    h4 {
+      font-size: 10pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin: 16px 0 8px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      margin-bottom: 4px;
+      font-size: 9.5pt;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #334155;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 600;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      background: #f1f5f9;
+      color: #4f46e5;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 9pt;
+      border: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>LuMi<span>Bot</span> Client Guide</h1>
+    <p>Core Feature Reference &amp; Administrator Manual (Features 1 – 3)</p>
+  </div>
+
+  <div class="toc">
+    <h3>Table of Contents</h3>
+    <ul>
+      <li>1. Auto-Moderation System</li>
+      <li>2. Auto-Role &amp; Server Verification</li>
+      <li>3. Mini-Games &amp; Server Economy</li>
+    </ul>
+  </div>
+
+  <!-- Feature 1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <h2>Auto-Moderation System</h2>
+    </div>
+    <div class="badge">Who can manage this: Server Administrators &amp; Moderators (Manage Messages permission required)</div>
+    <div class="feature-desc">
+      <p>The bot keeps your server safe by automatically scanning text messages 24/7. If a non-admin posts something that violates community rules, the bot instantly deletes the message and posts a quick warning that disappears after 5 seconds.</p>
+      <ul>
+        <li><strong>Banned Words Filter:</strong> Automatically blocks messages containing words or phrases on your banned list.</li>
+        <li><strong>Invite Link Blocker:</strong> Stops unauthorized Discord server invite links (<code>discord.gg/...</code>) from being posted.</li>
+        <li><strong>Anti-Spam Protection:</strong> Automatically flags and deletes messages that tag 5 or more members or roles at once.</li>
+        <li><strong>Staff Exemption:</strong> Administrators and moderators are automatically exempt from these restrictions.</li>
+      </ul>
+    </div>
+    <h4>Admin &amp; Moderator Commands</h4>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%;">Command</th>
+          <th style="width: 45%;">What It Does</th>
+          <th style="width: 30%;">Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>/automod word add</code></td>
+          <td>Adds a new word or phrase to the blocked list.</td>
+          <td><code>/automod word add word: spamlink</code></td>
+        </tr>
+        <tr>
+          <td><code>/automod word remove</code></td>
+          <td>Removes a word or phrase from the blocked list.</td>
+          <td><code>/automod word remove word: spamlink</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Feature 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <h2>Auto-Role &amp; Server Verification</h2>
+    </div>
+    <div class="badge">Who can manage this: Server Administrators &amp; Moderators (Manage Roles permission required)</div>
+    <div class="feature-desc">
+      <p>This system manages how new members get their roles and access the server. You can choose one of three setup styles:</p>
+      <ul>
+        <li><strong>Instant Role:</strong> Automatically assigns a default role as soon as someone joins.</li>
+        <li><strong>Button Verification Panel:</strong> Places a friendly button in your welcome or rules channel. Members simply click <strong>Accept Rules &amp; Verify</strong> to get their role.</li>
+        <li><strong>Passcode Gatekeeper:</strong> Hides access until new members type a secret password using the <code>/gatekeeper verify</code> command.</li>
+      </ul>
+    </div>
+    <h4>Admin &amp; Moderator Commands</h4>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%;">Command</th>
+          <th style="width: 45%;">What It Does</th>
+          <th style="width: 30%;">Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>/autorole set</code></td>
+          <td>Chooses which role new members receive upon joining or verifying.</td>
+          <td><code>/autorole set role: @Member</code></td>
+        </tr>
+        <tr>
+          <td><code>/gatekeeper setup role</code></td>
+          <td>Posts an interactive verification button panel in the current channel.</td>
+          <td><code>/gatekeeper setup role role: @Verified</code></td>
+        </tr>
+        <tr>
+          <td><code>/gatekeeper setup code</code></td>
+          <td>Sets the secret password members must enter to gain access.</td>
+          <td><code>/gatekeeper setup code code: SecretRuleCode2026</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <h4>Member Commands</h4>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%;">Command</th>
+          <th style="width: 45%;">What It Does</th>
+          <th style="width: 30%;">Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>/gatekeeper verify</code></td>
+          <td>Enter the server's secret password to unlock channels.</td>
+          <td><code>/gatekeeper verify code: SecretRuleCode2026</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Feature 3 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <h2>Mini-Games &amp; Server Economy</h2>
+    </div>
+    <div class="badge">Who can use this: Available to everyone in the server!</div>
+    <div class="feature-desc">
+      <p>Every member receives 100 bonus coins to start! You can claim free daily rewards, check your wallet, or play fun mini-games to build up your coin balance.</p>
+      <ul>
+        <li><strong>Daily Coins:</strong> Collect 100 to 250 free coins every 24 hours.</li>
+        <li><strong>Starting Balance:</strong> Every new user starts with 100 coins automatically.</li>
+      </ul>
+    </div>
+    <h4>Commands for Everyone</h4>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%;">Command</th>
+          <th style="width: 45%;">What It Does</th>
+          <th style="width: 30%;">Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>/economy daily</code></td>
+          <td>Claim your free daily coins (available once every 24 hours).</td>
+          <td><code>/economy daily</code></td>
+        </tr>
+        <tr>
+          <td><code>/economy balance</code></td>
+          <td>Check how many coins you currently have in your wallet.</td>
+          <td><code>/economy balance</code></td>
+        </tr>
+        <tr>
+          <td><code>/games coinflip</code></td>
+          <td>Bet coins on a 50/50 coin toss (Heads or Tails). Win to double your bet!</td>
+          <td><code>/games coinflip choice: Heads bet: 50</code></td>
+        </tr>
+        <tr>
+          <td><code>/games blackjack</code></td>
+          <td>Play a hand of Blackjack against the bot dealer using interactive Hit and Stand buttons!</td>
+          <td><code>/games blackjack bet: 100</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>
