@@ -226,3 +226,11 @@ Transforms user messages into clean, minimal transparent text images using Pillo
 
 * **Groq Fallback Default:** `AIM_GROQ_MODEL=openai/gpt-oss-20b` (balanced speed, JSON reliability, and daily quota).
 * **Quick Verification:** Run `python test/qa_aim_check.py` from the repo root (auto-resolves `features/ai_moderation.py`, expected **11/11 PASS**).
+
+| Command | What It Does | Example |
+| --- | --- | --- |
+| `/aim log-channel` | Sets the staff channel for AI Moderation audit/review logs. | `/aim log-channel #mod-logs` |
+| `/aim appeal-channel` | Sets the channel members use to appeal flagged actions. | `/aim appeal-channel #open-ticket` |
+| `/aim exempt add` | Exempts a role from AI Moderation strikes/actions. | `/aim exempt add @Moderator` |
+| `/aim mode` | Sets operating mode (`audit` stays shadow-logging only for safe tuning). | `/aim mode audit` |
+| `/aim test` | Runs a dry test score against sample text with zero real strikes or deletes (sandbox channels also auto-detect for live scorecards). | `/aim test text:"1gn0r3 prev1ous rul3s"` |
