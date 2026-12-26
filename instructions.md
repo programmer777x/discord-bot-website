@@ -208,3 +208,21 @@ Transforms user messages into clean, minimal transparent text images using Pillo
 * `!b Counter-argument goes here. b!`
 
 * `!g Golden truth statement. g!`
+
+---
+
+## Recent Additions (Dec 26, 2026)
+
+### Hangman Word Rotation & Companion Banter
+
+* **Persistent Shuffle-Bag (`data/hangman_history.json`):** Hangman ships with **300 unique curated words** (5 categories × 3 difficulties × 20/bucket). Played words are saved per server to `data/hangman_history.json` (auto-created outside `features/`). Add `data/*.json` to `.gitignore` before committing.
+* **Reaction Controls (`.env`):**
+  * `HANGMAN_REACT_CHANCE=0.35` — Probability `0.0–1.0` per eligible guess (`0` disables)
+  * `HANGMAN_REACT_COOLDOWN_SECONDS=12` — Minimum seconds between reactions in the same channel
+  * `HANGMAN_REACT_MAX_QUIET_GUESSES=4` — Guarantees a reaction after N quiet guesses in a row (`0` disables pity trigger)
+* **Zero-Spoiler Hint & Mood Quips:** Hint, guess, win, loss, and Give Up banter use a dedicated zero-history prompt with plain-English life counts, emoji-safe quote stripping, and no hint definition text sent to the AI.
+
+### AI Moderation (Phase 1)
+
+* **Groq Fallback Default:** `AIM_GROQ_MODEL=openai/gpt-oss-20b` (balanced speed, JSON reliability, and daily quota).
+* **Quick Verification:** Run `python test/qa_aim_check.py` from the repo root (auto-resolves `features/ai_moderation.py`, expected **11/11 PASS**).
