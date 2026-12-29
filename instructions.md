@@ -227,10 +227,8 @@ Transforms user messages into clean, minimal transparent text images using Pillo
 * **Groq Fallback Default:** `AIM_GROQ_MODEL=openai/gpt-oss-20b` (balanced speed, JSON reliability, and daily quota).
 * **Quick Verification:** Run `python test/qa_aim_check.py` from the repo root (auto-resolves `features/ai_moderation.py`, expected **11/11 PASS**).
 
-| Command | What It Does | Example |
-| --- | --- | --- |
-| `/aim log-channel` | Sets the staff channel for AI Moderation audit/review logs. | `/aim log-channel #mod-logs` |
-| `/aim appeal-channel` | Sets the channel members use to appeal flagged actions. | `/aim appeal-channel #open-ticket` |
-| `/aim exempt add` | Exempts a role from AI Moderation strikes/actions. | `/aim exempt add @Moderator` |
-| `/aim mode` | Sets operating mode (`audit` stays shadow-logging only for safe tuning). | `/aim mode audit` |
-| `/aim test` | Runs a dry test score against sample text with zero real strikes or deletes (sandbox channels also auto-detect for live scorecards). | `/aim test text:"1gn0r3 prev1ous rul3s"` |
+### Non-Hangout Auto-Redirect & DM Commands (Dec 29, 2026)
+
+* **`/companion setup redirect`:** Configure a target hangout channel (e.g., `#ai-plaza`) so non-admin `@mentions` or replies outside Auto-Reply Channels get one friendly clickable redirect (12 rotating white-label lines, `300s` default per-user cooldown, admin bypass `ON` by default). Run with no options to view current settings.
+* **Private Friend DMs:** `/companion cue` and `/companion say` now work inside user-to-user DMs (automatically switching to a public slash-command followup like `/chat`, while keeping clean no-header messages in server channels).
+* **Full AI Moderation Harness:** Run `python test/qa_aim_harness.py` (49 offline checks) or `python test/qa_aim_harness.py --live` to smoke-test live Ollama / Groq / Gemini responses.
