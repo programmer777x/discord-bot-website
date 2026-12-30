@@ -225,10 +225,14 @@ Transforms user messages into clean, minimal transparent text images using Pillo
 ### AI Moderation (Phase 1)
 
 * **Groq Fallback Default:** `AIM_GROQ_MODEL=openai/gpt-oss-20b` (balanced speed, JSON reliability, and daily quota).
-* **Quick Verification:** Run `python test/qa_aim_check.py` from the repo root (auto-resolves `features/ai_moderation.py`, expected **11/11 PASS**).
 
 ### Non-Hangout Auto-Redirect & DM Commands (Dec 29, 2026)
 
 * **`/companion setup redirect`:** Configure a target hangout channel (e.g., `#ai-plaza`) so non-admin `@mentions` or replies outside Auto-Reply Channels get one friendly clickable redirect (12 rotating white-label lines, `300s` default per-user cooldown, admin bypass `ON` by default). Run with no options to view current settings.
 * **Private Friend DMs:** `/companion cue` and `/companion say` now work inside user-to-user DMs (automatically switching to a public slash-command followup like `/chat`, while keeping clean no-header messages in server channels).
-* **Full AI Moderation Harness:** Run `python test/qa_aim_harness.py` (49 offline checks) or `python test/qa_aim_harness.py --live` to smoke-test live Ollama / Groq / Gemini responses.
+
+### Conditional Lorebook & Memory Privacy (Dec 30, 2026)
+
+* **Optional Creator Lore (`.env`):** Set `COMPANION_CREATOR_NAME` (and optionally `COMPANION_FAMILY_LORE`) to customize family/origin replies. Lore is injected **conditionally** via `COMPANION_LOREBOOK` only when relevant keywords appear, keeping unrelated chats and `/companion cue` clean.
+* **Memory Privacy Guard:** Personal facts (`relationship`/`preference` categories, speaker names, pets/companions/bots/family) are automatically clamped to `scope_type="user"` during extraction so they stay isolated per user and never leak via shared server (`guild`) memories.
+* **Redirect Arrival & Reactions:** Redirected users who hop into the target channel receive a natural white-label arrival greeting thanking them for moving over, and emoji reaction rules now cover common greetings and casual banter.
