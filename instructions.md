@@ -171,7 +171,7 @@ Every member receives 100 bonus coins to start! You can claim free daily rewards
 | `/companion replyto` | *(Admin)* Tell the companion to reply to someone's last message. | `/companion replyto target: @Mika` |
 | `/companion setup channel` | *(Admin)* Turn auto-reply on or off in a specific channel. | `/companion setup channel action: Add channel: #hangout` |
 | `/companion setup channelmode` | *(Admin)* Lock a specific channel to one persona mode (e.g., `funny`) without changing the rest of the server. | `/companion setup channelmode channel: #comedy-lab mode: funny` |
-| `/companion setup thought` | *(Admin)* Post a brand-new Daily Curious Thought right away (defaults to your configured Daily Thought channel; saves topic to prevent repeats). | `/companion setup thought channel: #curious-thoughts` |
+| `/companion setup thought` | *(Admin)* Configure Daily Curious Thought window (`start_time`/`end_time`), active `days` (`all`, `weekdays`, `weekends`, or CSV like `mon,wed,fri`), `reroll`, or `enabled`—or run with no schedule options to post a fresh thought right away. | `/companion setup thought start_time: 12:00 end_time: 18:00 days: weekdays` |
 | `/companion setup ignore` | *(Admin)* Ignore or unignore a user in this server. Unignoring resets their active jailbreak strike count to `0/3`. | `/companion setup ignore action: Unignore User user: @Member` |
 | `/companion setup commands` | *(Admin)* Turn companion slash commands ON or OFF for non-owner users in this server (bot owner always has access). | `/companion setup commands enabled: On (Members can use commands)` |
 | `/companion setup allowbot` | *(Admin)* Allow another AI bot to chat here safely. | `/companion setup allowbot action: Add bot_id: @Mika` |
@@ -185,7 +185,7 @@ Every member receives 100 bonus coins to start! You can claim free daily rewards
 | `/companion presence` | *(Owner)* Set the bot's global Discord status dot (Online, Invisible/Offline, Idle, or DND). | `/companion presence status: Invisible / Appears Offline` |
 | `/companion cleanup` | *(Admin)* Clean up old or junk memories right away. | `/companion cleanup` |
 
-> **Tip:** Admins/owners can also say *"good night"* or *"wrap things up"* in chat to have her say good night to recent speakers and pause that channel until `@mentioned`. The AI companion also supports scheduled **Daily Curious Thoughts** (posting one non-repeating random everyday-life question per day in a chosen room, tracked in Supabase so topics never repeat). For multi-bot stats, chat logs, nicknames, persistent server pinning (`Pinned #N`), per-channel mood overrides, Daily Thought controls & history (the **Daily Thoughts** tab), and quick server controls, run `python command_center.py`.
+> **Tip:** Admins/owners can also say *"good night"* or *"wrap things up"* in chat to have her say good night to recent speakers and pause that channel until `@mentioned`. The AI companion also supports scheduled **Daily Curious Thoughts** (posting one non-repeating everyday-life question inside a customizable random time window—default `12:00`–`18:00`—with active days, anti-cluster spacing, active-room courtesy, and a live `Next:` preview + **Re-roll** button in Command Center). For multi-bot stats, chat logs, nicknames, persistent server pinning (`Pinned #N`), per-channel mood overrides, Daily Thought controls & history (the **Daily Thoughts** tab), and quick server controls, run `python command_center.py`.
 
 ## 9. Umineko Truths (Pillow)
 
