@@ -175,7 +175,7 @@ Every member receives 100 bonus coins to start! You can claim free daily rewards
 | `/companion setup thought` | *(Admin)* Configure Daily Curious Thought window (`start_time`/`end_time`), active `days` (`all`, `weekdays`, `weekends`, or CSV like `mon,wed,fri`), `reroll`, or `enabled`—or run with no schedule options to post a fresh thought right away. | `/companion setup thought start_time: 12:00 end_time: 18:00 days: weekdays` |
 | `/companion setup ignore` | *(Admin)* Ignore or unignore a user in this server. Unignoring resets their active jailbreak strike count to `0/3`. | `/companion setup ignore action: Unignore User user: @Member` |
 | `/companion setup commands` | *(Admin)* Turn companion slash commands ON or OFF for non-owner users in this server (bot owner always has access). | `/companion setup commands enabled: On (Members can use commands)` |
-| `/companion setup allowbot` | *(Admin)* Allow another AI bot to chat here safely. | `/companion setup allowbot action: Add bot_id: @Mika` |
+| `/companion setup allowbot` | *(Admin)* Allow another AI bot to chat here safely (optional `creator:` so the companion knows who made them). | `/companion setup allowbot action: Add bot_id: @Mika creator: @Alex` |
 | `/companion setup persona` | *(Admin)* Set your bot's custom name, personality, and Auto/Locked mood mode. | `/companion setup persona name: Nova style: friendly auto_mood: Auto (Dynamic Mood)` |
 | `/companion setup chimein` | *(Admin)* Turn bot-to-bot chime-ins On or Off. | `/companion setup chimein enabled: On` |
 | `/companion setup timing` | *(Admin)* Adjust reply cooldown and typing delay (seconds). | `/companion setup timing cooldown: 2 delay: 2` |
@@ -184,6 +184,8 @@ Every member receives 100 bonus coins to start! You can claim free daily rewards
 | `/companion setup model` | *(Admin)* Switch the active chat LLM model without restarting. | `/companion setup model preset: Groq: openai/gpt-oss-20b (Balanced)` |
 | `/companion setup power` | *(Admin)* Turn the AI companion completely ON or OFF for this server (persists across restarts). | `/companion setup power enabled: Off (Silent in this server)` |
 | `/companion presence` | *(Owner)* Set the bot's global Discord status dot (Online, Invisible/Offline, Idle, or DND). | `/companion presence status: Invisible / Appears Offline` |
+| `/companion setup welcome` | *(Admin)* Configure humorous human & bot welcomes (`channel`, `bot_welcome_channel`, `bot_chat_channel`), rejoin guard, and offline catch-up. | `/companion setup welcome enabled: True channel: #welcome bot_chat_channel: #ai-plaza` |
+| `/companion welcome_test` | *(Admin)* Preview a `human`, `rejoin`, or `bot` welcome message ephemerally. | `/companion welcome_test kind: New Bot / AI Member` |
 | `/companion cleanup` | *(Admin)* Clean up old or junk memories right away. | `/companion cleanup` |
 
 > **Tip:** Admins/owners can also say *"good night"* or *"wrap things up"* in chat to have her say good night to recent speakers and pause that channel until `@mentioned`. The AI companion also supports scheduled **Daily Curious Thoughts** (posting one non-repeating everyday-life question inside a customizable random time window—default `12:00`–`18:00`—with active days, anti-cluster spacing, active-room courtesy, and a live `Next:` preview + **Re-roll** button in Command Center). For multi-bot stats, chat logs, nicknames, persistent server pinning (`Pinned #N`), per-channel mood overrides, Daily Thought controls & history (the **Daily Thoughts** tab), and quick server controls, run `python command_center.py`.
@@ -241,3 +243,11 @@ Transforms user messages into clean, minimal transparent text images using Pillo
 * **Slash Command Backup (`/companion say` & `/companion cue`):** Both commands also accept optional `image`, `ping_role`, and `voice_channel` parameters for single-role posts with a real ping and **`Join Voice`** card.
 * **Right-Click `Apps → React with Companion`:** Admin/Owner only. Right-click any message to pop up a quick modal and add 1–5 space-separated emojis (Unicode or custom shortcodes) with zero message-ID copying.
 * **Right-Click `Apps → Reply with Companion`:** Admin/Owner only. Right-click any message to **Auto-Reply (AI)**, **Write Cue (AI)**, or **Write Exact Reply**, with a **`Ping Author: ON / OFF`** toggle.
+
+### Auto-Role Promotion & Bot Role Sorting
+
+* `/autorole promote setup` — Configure target promotion role, schedule (`interval_days: 7` weekly or `1` daily, `check_day`, `check_time`), thresholds (`min_messages`, `min_active_days`, `min_days_in_server`, `min_reacts`, `min_posts`), and optional announcement/log channels.
+* `/autorole report` — Ephemeral status report showing ready members and exact missing requirements for everyone not yet promoted.
+* `/autorole promote run` — Manually run the promotion check right now.
+* `/autorole setbotrole` — Set a shared role automatically assigned to newly joined bots/AI members.
+* `/autorole sortbots` — Alphabetically sort managed bot integration roles below the bot's top role (custom roles stay untouched).
